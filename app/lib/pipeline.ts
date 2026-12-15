@@ -60,7 +60,7 @@ export async function runMessage(id: string, hooks: RunHooks = {}): Promise<Mess
   };
   const cannot = () =>
     limited
-      ? new Error("Today's live limit for this demo is used up. Try a sample message, which replays a recorded run, or come back tomorrow.")
+      ? Object.assign(new Error("limit"), { appError: { title: "Today's live limit is used up", message: "This shared demo has used today's live Sully calls. Try a sample message, which replays a recorded run, or come back tomorrow." } })
       : Object.assign(new Error("demo"), { appError: { title: "Demo mode reads only the sample messages", message: "There are no Sully keys in .env.local, so nothing was read and no reply was drafted. Add your keys to read your own messages." } });
 
   try {
