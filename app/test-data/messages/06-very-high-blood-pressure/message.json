@@ -1,0 +1,11 @@
+{
+  "title": "Home blood pressure 192/118",
+  "patient": {
+    "name": "Patricia Moore",
+    "age": 66,
+    "sex": "female"
+  },
+  "subject": "Blood pressure reading",
+  "receivedAt": "2026-12-15T12:55:00Z",
+  "tests": "Reading red flag"
+}

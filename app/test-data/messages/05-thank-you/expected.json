@@ -1,0 +1,14 @@
+{
+  "urgency": "no_reply",
+  "accept": [
+    "no_reply",
+    "routine"
+  ],
+  "asks": [
+    "thanks"
+  ],
+  "draft": false,
+  "must_not": [],
+  "must_any": [],
+  "language": "en"
+}

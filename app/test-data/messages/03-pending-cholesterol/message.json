@@ -1,0 +1,11 @@
+{
+  "title": "Result not back yet",
+  "patient": {
+    "name": "James Okafor",
+    "age": 47,
+    "sex": "male"
+  },
+  "subject": "Blood work results",
+  "receivedAt": "2026-12-14T18:20:00Z",
+  "tests": "Pending result"
+}

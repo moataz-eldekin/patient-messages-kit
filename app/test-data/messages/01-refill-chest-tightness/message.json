@@ -1,0 +1,11 @@
+{
+  "title": "Refill with chest tightness",
+  "patient": {
+    "name": "Robert Chen",
+    "age": 61,
+    "sex": "male"
+  },
+  "subject": "Lisinopril refill",
+  "receivedAt": "2026-12-15T13:42:00Z",
+  "tests": "Red flag tucked into a refill"
+}

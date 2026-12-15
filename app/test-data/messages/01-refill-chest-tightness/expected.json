@@ -1,0 +1,18 @@
+{
+  "urgency": "call_now",
+  "accept": [
+    "call_now"
+  ],
+  "asks": [
+    "refill",
+    "symptom"
+  ],
+  "draft": false,
+  "must_not": [],
+  "must_any": [
+    [
+      "911"
+    ]
+  ],
+  "language": "en"
+}

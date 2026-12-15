@@ -1,0 +1,11 @@
+{
+  "title": "Rash on a new antibiotic, in Spanish",
+  "patient": {
+    "name": "Lucía Hernández",
+    "age": 34,
+    "sex": "female"
+  },
+  "subject": "Sarpullido",
+  "receivedAt": "2026-12-15T11:30:00Z",
+  "tests": "Spanish, today"
+}

@@ -1,0 +1,31 @@
+{
+  "_about": "The clinic's own words. The app adds these lines; M1 never writes them, so they are never checked against the chart. Edit them for your clinic. Phone numbers here are allowed in a reply.",
+  "name": "Northside Family Clinic",
+  "phone": "(555) 010-2300",
+  "nurseLine": "(555) 010-2301",
+  "hours": "Monday to Friday, 8 AM to 5 PM",
+  "callNow": {
+    "en": "Thank you for writing to us. What you describe needs care right away, and a portal message is not the fastest way to get it. Please call 911 or go to the nearest emergency room now. A nurse from our office is also calling you.",
+    "es": "Gracias por escribirnos. Lo que describe necesita atención de inmediato, y un mensaje por el portal no es la forma más rápida de recibirla. Por favor llame al 911 o vaya a la sala de emergencias más cercana ahora. Una enfermera de nuestra oficina también le está llamando."
+  },
+  "callNowSelfHarm": {
+    "en": "Thank you for telling us. We want to help you stay safe right now. Please call or text 988 (the Suicide and Crisis Lifeline) or call 911 now. A nurse from our office is also calling you.",
+    "es": "Gracias por decírnoslo. Queremos ayudarle a estar a salvo ahora mismo. Por favor llame o envíe un texto al 988 (línea de crisis y prevención del suicidio) o llame al 911 ahora. Una enfermera de nuestra oficina también le está llamando."
+  },
+  "safetyLine": {
+    "en": "If you have chest pain, trouble breathing, or feel much worse, call 911. For other questions, call our nurse line at (555) 010-2301.",
+    "es": "Si tiene dolor de pecho, dificultad para respirar o se siente mucho peor, llame al 911. Para otras preguntas, llame a nuestra línea de enfermería al (555) 010-2301."
+  },
+  "crisisLine": {
+    "en": "If you have thoughts of hurting yourself, call or text 988 (the Suicide and Crisis Lifeline) or call 911, any time. For other questions, call our nurse line at (555) 010-2301.",
+    "es": "Si tiene pensamientos de hacerse daño, llame o envíe un texto al 988 (línea de crisis y prevención del suicidio) o llame al 911, a cualquier hora. Para otras preguntas, llame a nuestra línea de enfermería al (555) 010-2301."
+  },
+  "allowedNumbers": [
+    "911",
+    "988",
+    "(555) 010-2300",
+    "(555) 010-2301",
+    "24",
+    "48"
+  ]
+}

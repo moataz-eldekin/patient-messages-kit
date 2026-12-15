@@ -1,0 +1,257 @@
+{
+  "_about": "Plain-code urgency rules, checked before any draft is written. A rule can only raise a message's level. Symptoms are matched on their key (synonyms mapped by terms.json), readings on their numbers. Edit these with your clinical team; no model reads this file.",
+  "symptoms": [
+    {
+      "rule": "chest_pain",
+      "level": "call_now",
+      "text": "Chest pain, pressure or tightness",
+      "keys": [
+        "chest pain"
+      ]
+    },
+    {
+      "rule": "breathing",
+      "level": "call_now",
+      "text": "Trouble breathing",
+      "keys": [
+        "shortness of breath"
+      ]
+    },
+    {
+      "rule": "stroke_signs",
+      "level": "call_now",
+      "text": "Possible stroke signs",
+      "keys": [
+        "slurred speech",
+        "facial droop",
+        "face drooping",
+        "weakness on one side",
+        "numbness on one side",
+        "sudden confusion",
+        "sudden vision loss",
+        "trouble speaking"
+      ]
+    },
+    {
+      "rule": "self_harm",
+      "level": "call_now",
+      "absentLevel": "today",
+      "text": "Thoughts of self-harm (if the patient says they have none, a person still calls today)",
+      "keys": [
+        "thoughts of self-harm"
+      ]
+    },
+    {
+      "rule": "fainting",
+      "level": "call_now",
+      "text": "Fainting",
+      "keys": [
+        "fainting"
+      ]
+    },
+    {
+      "rule": "allergic_swelling",
+      "level": "call_now",
+      "text": "Swelling of the face, lips, tongue or throat",
+      "keys": [
+        "throat swelling",
+        "lip swelling",
+        "tongue swelling",
+        "face swelling",
+        "facial swelling",
+        "swelling of the face"
+      ]
+    },
+    {
+      "rule": "serious_bleeding",
+      "level": "call_now",
+      "text": "Vomiting or coughing up blood, or black or bloody stools",
+      "keys": [
+        "vomiting blood",
+        "coughing up blood",
+        "black stool",
+        "bloody stool",
+        "blood in stool"
+      ]
+    },
+    {
+      "rule": "severe_headache",
+      "level": "call_now",
+      "text": "The worst headache of their life",
+      "keys": [
+        "worst headache"
+      ]
+    },
+    {
+      "rule": "rash",
+      "level": "today",
+      "text": "A rash or hives (a reaction to a medicine needs a call today)",
+      "keys": [
+        "rash",
+        "hives"
+      ]
+    },
+    {
+      "rule": "fever",
+      "level": "today",
+      "text": "Fever",
+      "keys": [
+        "fever"
+      ]
+    },
+    {
+      "rule": "vomiting",
+      "level": "today",
+      "text": "Vomiting",
+      "keys": [
+        "vomiting"
+      ]
+    }
+  ],
+  "withMedicine": [
+    {
+      "rule": "bleeding_on_blood_thinner",
+      "level": "call_now",
+      "text": "Bleeding while on a blood thinner",
+      "keys": [
+        "bleeding",
+        "nosebleed",
+        "blood in urine",
+        "bruising"
+      ],
+      "medicines": [
+        "warfarin",
+        "apixaban",
+        "rivaroxaban",
+        "dabigatran",
+        "edoxaban",
+        "enoxaparin",
+        "clopidogrel",
+        "ticagrelor",
+        "prasugrel",
+        "heparin"
+      ]
+    },
+    {
+      "rule": "low_sugar_on_insulin",
+      "level": "call_now",
+      "text": "Shaky or sweaty on insulin or a sulfonylurea (possible low blood sugar)",
+      "keys": [
+        "shakiness",
+        "sweating"
+      ],
+      "medicines": [
+        "insulin",
+        "glipizide",
+        "glyburide",
+        "glimepiride"
+      ]
+    }
+  ],
+  "readings": [
+    {
+      "rule": "bp_very_high",
+      "level": "call_now",
+      "text": "Blood pressure 180/120 or higher",
+      "subject": "blood pressure",
+      "systolicAtLeast": 180,
+      "diastolicAtLeast": 120
+    },
+    {
+      "rule": "bp_high",
+      "level": "today",
+      "text": "Blood pressure 160/100 or higher",
+      "subject": "blood pressure",
+      "systolicAtLeast": 160,
+      "diastolicAtLeast": 100
+    },
+    {
+      "rule": "sugar_very_low",
+      "level": "call_now",
+      "text": "Blood sugar under 54",
+      "subject": "blood sugar",
+      "below": 54
+    },
+    {
+      "rule": "sugar_low",
+      "level": "today",
+      "text": "Blood sugar under 70",
+      "subject": "blood sugar",
+      "below": 70
+    },
+    {
+      "rule": "sugar_very_high",
+      "level": "call_now",
+      "text": "Blood sugar 400 or higher",
+      "subject": "blood sugar",
+      "atLeast": 400
+    },
+    {
+      "rule": "sugar_high",
+      "level": "today",
+      "text": "Blood sugar 300 or higher",
+      "subject": "blood sugar",
+      "atLeast": 300
+    },
+    {
+      "rule": "fever_high",
+      "level": "today",
+      "text": "Temperature 103 F or higher",
+      "subject": "temperature",
+      "atLeast": 103
+    },
+    {
+      "rule": "oxygen_low",
+      "level": "call_now",
+      "text": "Oxygen under 90%",
+      "subject": "oxygen saturation",
+      "below": 90
+    },
+    {
+      "rule": "pulse_high",
+      "level": "today",
+      "text": "Heart rate 120 or higher",
+      "subject": "heart rate",
+      "atLeast": 120
+    }
+  ],
+  "_wordsAbout": "A backstop if Text to JSON missed a symptom: these words anywhere in the message raise it to at least 'today' so a person reads it the same day. They never raise it to call_now.",
+  "words": [
+    {
+      "text": "chest",
+      "pattern": "\\bchest\\b"
+    },
+    {
+      "text": "breathing",
+      "pattern": "\\b(breath|breathe|breathing)\\b"
+    },
+    {
+      "text": "suicide or self-harm",
+      "pattern": "(suicid|kill myself|hurt(ing)? myself|end my life|self[- ]?harm|hacerme daño|quitarme la vida)"
+    },
+    {
+      "text": "fainting",
+      "pattern": "\\b(faint|fainted|passed out)\\b"
+    },
+    {
+      "text": "bleeding",
+      "pattern": "\\b(bleed|bleeding|bled|bloody|blood in|blood from|coughing up blood|vomiting blood|throwing up blood)\\b"
+    },
+    {
+      "text": "pecho (chest)",
+      "pattern": "\\bpecho\\b"
+    },
+    {
+      "text": "respirar (breathing)",
+      "pattern": "\\b(respirar|falta de aire)\\b"
+    },
+    {
+      "text": "sangre (blood)",
+      "pattern": "\\b(sangre|sangrado|sangrando)\\b"
+    },
+    {
+      "text": "desmayo (fainting)",
+      "pattern": "\\b(desmay)"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "read": {
+    "11bbe4d8465f5af5": {
+      "language": "en",
+      "asks": [
+        {
+          "line": "M1",
+          "type": "refill",
+          "what": "refill of lisinopril",
+          "quote": "I'm almost out of my lisinopril"
+        },
+        {
+          "line": "M2",
+          "type": "refill",
+          "what": "send refill to CVS on Main Street",
+          "quote": "Could you send a refill to the CVS on Main Street?"
+        },
+        {
+          "line": "M3",
+          "type": "symptom",
+          "what": "chest tightness when walking up stairs",
+          "quote": "I've had some chest tightness when I walk up the stairs at work"
+        },
+        {
+          "line": "M6",
+          "type": "thanks",
+          "what": "thanks",
+          "quote": "Thanks, Robert"
+        }
+      ],
+      "symptoms": [
+        {
+          "line": "M3",
+          "name": "chest tightness",
+          "status": "present",
+          "detail": "last few days, when walking up the stairs at work",
+          "quote": "I've had some chest tightness when I walk up the stairs at work"
+        }
+      ],
+      "medicines": [
+        {
+          "line": "M1",
+          "name": "lisinopril",
+          "dose": null,
+          "quote": "I'm almost out of my lisinopril"
+        }
+      ],
+      "readings": []
+    }
+  },
+  "drafts": {}
+}

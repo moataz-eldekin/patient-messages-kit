@@ -1,0 +1,78 @@
+{
+  "read": {
+    "60a371bd70f01026": {
+      "language": "es",
+      "asks": [
+        {
+          "line": "M1",
+          "type": "symptom",
+          "what": "report itchy red rash on arms and chest",
+          "quote": "hoy me salió un sarpullido rojo en los brazos y el pecho que me pica mucho"
+        },
+        {
+          "line": "M3",
+          "type": "medication",
+          "what": "asking whether to keep taking amoxicillin",
+          "quote": "¿Debo seguir tomando la medicina?"
+        }
+      ],
+      "symptoms": [
+        {
+          "line": "M1",
+          "name": "rash",
+          "status": "present",
+          "detail": "started today, on arms and chest, very itchy",
+          "quote": "me salió un sarpullido rojo en los brazos y el pecho que me pica mucho"
+        },
+        {
+          "line": "M2",
+          "name": "trouble breathing",
+          "status": "absent",
+          "detail": null,
+          "quote": "No tengo problemas para respirar"
+        },
+        {
+          "line": "M2",
+          "name": "facial and lip swelling",
+          "status": "absent",
+          "detail": null,
+          "quote": "no tengo hinchazón en la cara ni en los labios"
+        }
+      ],
+      "medicines": [
+        {
+          "line": "M1",
+          "name": "amoxicillin",
+          "dose": null,
+          "quote": "empecé a tomar la amoxicilina hace 3 días"
+        }
+      ],
+      "readings": []
+    }
+  },
+  "drafts": {
+    "fd0cd639d0baa2ec": {
+      "urgency": {
+        "level": "today",
+        "reason": "A new itchy rash appeared after starting amoxicillin, which could be a medicine reaction and needs a call today (M1).",
+        "lines": [
+          "M1"
+        ]
+      },
+      "reply": "Hola Lucía. Gracias por avisarnos sobre el sarpullido rojo y con picazón que le salió hoy en los brazos y el pecho después de empezar la amoxicilina. Una enfermera la llamará hoy para hablar del sarpullido y decirle qué hacer con la medicina. La Dra. Rivera revisará su caso. Si nota dificultad para respirar, hinchazón en la cara o los labios, o el sarpullido empeora mucho, llame al (555) 010-2301 o busque atención de inmediato.",
+      "answers": [
+        {
+          "ask": "A1",
+          "sentence": "Gracias por avisarnos sobre el sarpullido rojo y con picazón que le salió hoy en los brazos y el pecho después de empezar la amoxicilina."
+        },
+        {
+          "ask": "A2",
+          "sentence": "Una enfermera la llamará hoy para hablar del sarpullido y decirle qué hacer con la medicina."
+        }
+      ],
+      "cites": [
+        "C4"
+      ]
+    }
+  }
+}

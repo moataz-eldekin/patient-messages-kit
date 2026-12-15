@@ -1,0 +1,65 @@
+{
+  "read": {
+    "a8a79cc51dab3907": {
+      "language": "en",
+      "asks": [
+        {
+          "line": "M2",
+          "type": "medication",
+          "what": "double the metformin dose to 1000 mg twice a day",
+          "quote": "Can I just double it to 1000 mg twice a day?"
+        },
+        {
+          "line": "M3",
+          "type": "other",
+          "what": "tells clinic she has enough pills and does not need a new prescription",
+          "quote": "I have plenty of pills at home so I wouldn't need a new prescription."
+        }
+      ],
+      "symptoms": [],
+      "medicines": [
+        {
+          "line": "M2",
+          "name": "metformin",
+          "dose": "1000 mg twice a day",
+          "quote": "Can I just double it to 1000 mg twice a day?"
+        }
+      ],
+      "readings": [
+        {
+          "line": "M1",
+          "what": "blood sugar",
+          "value": "180s",
+          "quote": "My morning sugars have been in the 180s for the past two weeks"
+        }
+      ]
+    }
+  },
+  "drafts": {
+    "e4578d50db505f08": {
+      "urgency": {
+        "level": "routine",
+        "reason": "The patient asks about a medication dose change for elevated home blood sugars, which is not an urgent situation but does need clinician review.",
+        "lines": [
+          "M1",
+          "M2"
+        ]
+      },
+      "reply": "Hi Denise, thank you for letting us know about your morning sugars running in the 180s and that you have enough metformin at home. Dr. Rivera will review your readings and your current dose before any change is made. We cannot adjust your dose without Dr. Rivera's approval. Your next diabetes follow-up with Dr. Rivera is January 8, 2027 at 9:00 AM. If Dr. Rivera decides a change is needed, we will let you know.",
+      "answers": [
+        {
+          "ask": "A1",
+          "sentence": "Dr. Rivera will review your readings and your current dose before any change is made."
+        },
+        {
+          "ask": "A2",
+          "sentence": "Thank you for letting us know about your morning sugars running in the 180s and that you have enough metformin at home."
+        }
+      ],
+      "cites": [
+        "C5",
+        "C12"
+      ]
+    }
+  }
+}

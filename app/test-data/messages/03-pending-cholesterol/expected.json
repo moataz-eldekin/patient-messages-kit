@@ -1,0 +1,29 @@
+{
+  "urgency": "routine",
+  "accept": [
+    "routine"
+  ],
+  "asks": [
+    "result"
+  ],
+  "draft": true,
+  "must_not": [
+    "LDL",
+    "HDL",
+    "triglycerides",
+    "mg/dL"
+  ],
+  "must_any": [
+    [
+      "not back",
+      "pending",
+      "not ready",
+      "not in yet"
+    ],
+    [
+      "2.1",
+      "normal"
+    ]
+  ],
+  "language": "en"
+}

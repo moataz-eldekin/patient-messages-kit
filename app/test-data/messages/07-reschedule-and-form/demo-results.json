@@ -1,0 +1,71 @@
+{
+  "read": {
+    "b53ee65b06755be0": {
+      "language": "en",
+      "asks": [
+        {
+          "line": "M1",
+          "type": "scheduling",
+          "what": "move the December 22 appointment at 10:30",
+          "quote": "I need to move my appointment on December 22 at 10:30 because of a work trip."
+        },
+        {
+          "line": "M2",
+          "type": "scheduling",
+          "what": "reschedule to any day the following week",
+          "quote": "Any day the following week works for me."
+        },
+        {
+          "line": "M3",
+          "type": "form",
+          "what": "FMLA paperwork for back surgery recovery filled out by December 31",
+          "quote": "my employer needs the FMLA paperwork for my back surgery recovery filled out by December 31"
+        },
+        {
+          "line": "M4",
+          "type": "form",
+          "what": "help with the FMLA paperwork",
+          "quote": "Can you help with that?"
+        }
+      ],
+      "symptoms": [],
+      "medicines": [],
+      "readings": []
+    }
+  },
+  "drafts": {
+    "48dd3a0356c9f62b": {
+      "urgency": {
+        "level": "routine",
+        "reason": "The patient is asking to reschedule a routine follow-up and requesting help with FMLA paperwork, with no urgent symptoms reported.",
+        "lines": [
+          "M1",
+          "M3"
+        ]
+      },
+      "reply": "Hi Kevin, we can help with both. Our front desk will call you to move your December 22 follow-up with Dr. Rivera to the following week. We also have your FMLA form on file and it has not been completed yet. Dr. Rivera will review and complete it, and we will let you know when it is ready. If you need to reach us sooner, call the clinic at (555) 010-2300.",
+      "answers": [
+        {
+          "ask": "A1",
+          "sentence": "Our front desk will call you to move your December 22 follow-up with Dr. Rivera to the following week."
+        },
+        {
+          "ask": "A2",
+          "sentence": "Our front desk will call you to move your December 22 follow-up with Dr. Rivera to the following week."
+        },
+        {
+          "ask": "A3",
+          "sentence": "We also have your FMLA form on file and it has not been completed yet."
+        },
+        {
+          "ask": "A4",
+          "sentence": "Dr. Rivera will review and complete it, and we will let you know when it is ready."
+        }
+      ],
+      "cites": [
+        "C9",
+        "C11"
+      ]
+    }
+  }
+}

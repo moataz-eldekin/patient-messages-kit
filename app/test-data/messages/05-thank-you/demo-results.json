@@ -1,0 +1,53 @@
+{
+  "read": {
+    "02e3a3040732c16a": {
+      "language": "en",
+      "asks": [
+        {
+          "line": "M1",
+          "type": "thanks",
+          "what": "thanks for the visit",
+          "quote": "Thank you so much for seeing me yesterday, Dr. Rivera."
+        },
+        {
+          "line": "M2",
+          "type": "thanks",
+          "what": "update that they feel better and are using the inhaler",
+          "quote": "I'm feeling better already and I'm using the new inhaler the way you showed me."
+        },
+        {
+          "line": "M3",
+          "type": "thanks",
+          "what": "holiday wishes",
+          "quote": "Have a nice holiday!"
+        }
+      ],
+      "symptoms": [],
+      "medicines": [
+        {
+          "line": "M2",
+          "name": "inhaler",
+          "dose": null,
+          "quote": "I'm using the new inhaler the way you showed me"
+        }
+      ],
+      "readings": []
+    }
+  },
+  "drafts": {
+    "8585df8fb28f45a6": {
+      "urgency": {
+        "level": "no_reply",
+        "reason": "The message contains only thanks, a positive update, and holiday wishes with no questions or requests, per M1, M2, and M3.",
+        "lines": [
+          "M1",
+          "M2",
+          "M3"
+        ]
+      },
+      "reply": null,
+      "answers": [],
+      "cites": []
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "title": "A thank-you note",
+  "patient": {
+    "name": "Harold Bennett",
+    "age": 72,
+    "sex": "male"
+  },
+  "subject": "Thank you",
+  "receivedAt": "2026-12-14T21:10:00Z",
+  "tests": "No reply needed"
+}

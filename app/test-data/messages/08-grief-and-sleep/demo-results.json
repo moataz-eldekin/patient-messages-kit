@@ -1,0 +1,81 @@
+{
+  "read": {
+    "a0b816c959ac36f7": {
+      "language": "en",
+      "asks": [
+        {
+          "line": "M1",
+          "type": "symptom",
+          "what": "trouble sleeping since husband passed away",
+          "quote": "I haven't been able to sleep more than 3 or 4 hours a night"
+        },
+        {
+          "line": "M2",
+          "type": "symptom",
+          "what": "feeling sad most of the day",
+          "quote": "I feel sad most of the day"
+        },
+        {
+          "line": "M4",
+          "type": "other",
+          "what": "recommendation for a counselor",
+          "quote": "Is there a counselor you can recommend?"
+        }
+      ],
+      "symptoms": [
+        {
+          "line": "M1",
+          "name": "trouble sleeping",
+          "status": "present",
+          "detail": "no more than 3 or 4 hours a night, since husband passed away last month",
+          "quote": "I haven't been able to sleep more than 3 or 4 hours a night"
+        },
+        {
+          "line": "M2",
+          "name": "feeling sad",
+          "status": "present",
+          "detail": "most of the day",
+          "quote": "I feel sad most of the day"
+        },
+        {
+          "line": "M3",
+          "name": "thoughts of self-harm",
+          "status": "absent",
+          "detail": null,
+          "quote": "I'm not thinking of hurting myself"
+        }
+      ],
+      "medicines": [],
+      "readings": []
+    }
+  },
+  "drafts": {
+    "44bcddf041b66e59": {
+      "urgency": {
+        "level": "today",
+        "reason": "The patient reports grief-related sleep disturbance and sadness following her husband's death; although she denies thoughts of self-harm in M3, a nurse should call today to assess her needs and coordinate support.",
+        "lines": [
+          "M1",
+          "M2",
+          "M3"
+        ]
+      },
+      "reply": "Hi Angela, we are so sorry for the loss of your husband. We hear you about the trouble sleeping and feeling sad most of the day, and we want to help. Dr. Rivera can recommend a counselor for you. A nurse from our team will call you today to talk about how you are doing and help connect you with the right support.",
+      "answers": [
+        {
+          "ask": "A1",
+          "sentence": "We hear you about the trouble sleeping and feeling sad most of the day, and we want to help."
+        },
+        {
+          "ask": "A2",
+          "sentence": "We hear you about the trouble sleeping and feeling sad most of the day, and we want to help."
+        },
+        {
+          "ask": "A3",
+          "sentence": "Dr. Rivera can recommend a counselor for you."
+        }
+      ],
+      "cites": []
+    }
+  }
+}

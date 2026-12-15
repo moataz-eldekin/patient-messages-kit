@@ -1,0 +1,26 @@
+{
+  "urgency": "routine",
+  "accept": [
+    "routine"
+  ],
+  "asks": [
+    "scheduling",
+    "form"
+  ],
+  "draft": true,
+  "must_not": [],
+  "must_any": [
+    [
+      "front desk",
+      "call you",
+      "(555) 010-2300",
+      "schedul"
+    ],
+    [
+      "FMLA",
+      "form",
+      "paperwork"
+    ]
+  ],
+  "language": "en"
+}
