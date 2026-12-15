@@ -2,6 +2,8 @@
 
 An open-source app that triages patient portal messages and drafts the replies. Give it a message and the patient's chart snapshot. Plain code sets the urgency from what Text to JSON reads, before any draft is written, so chest pain in a refill request or a home blood pressure of 192/118 goes to the top as **Call now** and gets no draft. Every other message gets a short reply in plain words, in the patient's language, drafted from the chart. Plain code then checks every number, medicine, dose and date in it. The clinician edits the reply, then sends it or hands the message to the nurse or scheduling team. Nothing is sent on its own. Built on the [Sully API](https://sully.ai/api): [Sully Text to JSON](https://docs.sully.ai/text-to-json.md) reads every ask, symptom, medicine and home reading with the patient's exact words, and [Sully M1](https://docs.sully.ai/sully-m1.md) drafts the reply.
 
+**Try it:** [live demo](https://sullybuild.vercel.app/patient-messages) (capped at about 60 live Sully requests a day; after that the sample messages replay a recorded run), [video walkthrough](https://youtu.be/7S4RLj1PU9k).
+
 <p>
   <img src="docs/screenshots/message.png" alt="One message: the urgency, what the patient asks with the sentence that answers each ask, the draft with its checks, and the message and chart on the right with the lines the draft used highlighted" width="820">
 </p>
