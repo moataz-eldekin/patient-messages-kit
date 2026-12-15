@@ -1,44 +1,50 @@
 {
   "read": {
-    "a0b816c959ac36f7": {
+    "57bf0b43285f0a4f": {
       "language": "en",
       "asks": [
         {
-          "line": "M1",
+          "line": "S1",
           "type": "symptom",
-          "what": "trouble sleeping since husband passed away",
+          "what": "help with not being able to sleep after her husband's death",
           "quote": "I haven't been able to sleep more than 3 or 4 hours a night"
         },
         {
-          "line": "M2",
+          "line": "S2",
           "type": "symptom",
           "what": "feeling sad most of the day",
           "quote": "I feel sad most of the day"
         },
         {
-          "line": "M4",
+          "line": "S3",
+          "type": "symptom",
+          "what": "wants to talk to someone about how she is feeling",
+          "quote": "I'm not thinking of hurting myself, but I think I need to talk to someone"
+        },
+        {
+          "line": "S4",
           "type": "other",
-          "what": "recommendation for a counselor",
+          "what": "a counselor recommendation",
           "quote": "Is there a counselor you can recommend?"
         }
       ],
       "symptoms": [
         {
-          "line": "M1",
-          "name": "trouble sleeping",
+          "line": "S1",
+          "name": "insomnia",
           "status": "present",
-          "detail": "no more than 3 or 4 hours a night, since husband passed away last month",
+          "detail": "no more than 3 or 4 hours a night, since her husband passed away last month",
           "quote": "I haven't been able to sleep more than 3 or 4 hours a night"
         },
         {
-          "line": "M2",
-          "name": "feeling sad",
+          "line": "S2",
+          "name": "sadness",
           "status": "present",
           "detail": "most of the day",
           "quote": "I feel sad most of the day"
         },
         {
-          "line": "M3",
+          "line": "S3",
           "name": "thoughts of self-harm",
           "status": "absent",
           "detail": null,
@@ -50,29 +56,31 @@
     }
   },
   "drafts": {
-    "44bcddf041b66e59": {
+    "7386363ffaaa501c": {
       "urgency": {
         "level": "today",
-        "reason": "The patient reports grief-related sleep disturbance and sadness following her husband's death; although she denies thoughts of self-harm in M3, a nurse should call today to assess her needs and coordinate support.",
+        "reason": "The patient mentions thoughts of self-harm are absent but a nurse should still call today to check on her, per S3.",
         "lines": [
-          "M1",
-          "M2",
-          "M3"
+          "S3"
         ]
       },
-      "reply": "Hi Angela, we are so sorry for the loss of your husband. We hear you about the trouble sleeping and feeling sad most of the day, and we want to help. Dr. Rivera can recommend a counselor for you. A nurse from our team will call you today to talk about how you are doing and help connect you with the right support.",
+      "reply": "Hi Angela, we are so sorry for the loss of your husband. Dr. Rivera will review your message about your sleep and how you have been feeling. A nurse will call you today to talk with you. Dr. Rivera can also help you find a counselor, and we will discuss that with you on the call.",
       "answers": [
         {
           "ask": "A1",
-          "sentence": "We hear you about the trouble sleeping and feeling sad most of the day, and we want to help."
+          "sentence": "Dr. Rivera will review your message about your sleep and how you have been feeling."
         },
         {
           "ask": "A2",
-          "sentence": "We hear you about the trouble sleeping and feeling sad most of the day, and we want to help."
+          "sentence": "Dr. Rivera will review your message about your sleep and how you have been feeling."
         },
         {
           "ask": "A3",
-          "sentence": "Dr. Rivera can recommend a counselor for you."
+          "sentence": "A nurse will call you today to talk with you."
+        },
+        {
+          "ask": "A4",
+          "sentence": "Dr. Rivera can also help you find a counselor, and we will discuss that with you on the call."
         }
       ],
       "cites": []

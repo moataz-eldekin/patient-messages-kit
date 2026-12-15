@@ -1,31 +1,25 @@
 {
   "read": {
-    "b53ee65b06755be0": {
+    "7b783342dd6d874a": {
       "language": "en",
       "asks": [
         {
-          "line": "M1",
+          "line": "S1",
           "type": "scheduling",
-          "what": "move the December 22 appointment at 10:30",
-          "quote": "I need to move my appointment on December 22 at 10:30 because of a work trip."
+          "what": "move the December 22 10:30 appointment",
+          "quote": "I need to move my appointment on December 22 at 10:30 because of a work trip"
         },
         {
-          "line": "M2",
+          "line": "S2",
           "type": "scheduling",
           "what": "reschedule to any day the following week",
-          "quote": "Any day the following week works for me."
+          "quote": "Any day the following week works for me"
         },
         {
-          "line": "M3",
+          "line": "S3",
           "type": "form",
-          "what": "FMLA paperwork for back surgery recovery filled out by December 31",
+          "what": "FMLA paperwork for back surgery recovery, due December 31",
           "quote": "my employer needs the FMLA paperwork for my back surgery recovery filled out by December 31"
-        },
-        {
-          "line": "M4",
-          "type": "form",
-          "what": "help with the FMLA paperwork",
-          "quote": "Can you help with that?"
         }
       ],
       "symptoms": [],
@@ -34,32 +28,28 @@
     }
   },
   "drafts": {
-    "48dd3a0356c9f62b": {
+    "d7c0874f9641cd40": {
       "urgency": {
         "level": "routine",
-        "reason": "The patient is asking to reschedule a routine follow-up and requesting help with FMLA paperwork, with no urgent symptoms reported.",
+        "reason": "The patient is asking to reschedule a routine follow-up and requesting help with FMLA paperwork, with no urgent symptoms reported (S1, S3).",
         "lines": [
-          "M1",
-          "M3"
+          "S1",
+          "S3"
         ]
       },
-      "reply": "Hi Kevin, we can help with both. Our front desk will call you to move your December 22 follow-up with Dr. Rivera to the following week. We also have your FMLA form on file and it has not been completed yet. Dr. Rivera will review and complete it, and we will let you know when it is ready. If you need to reach us sooner, call the clinic at (555) 010-2300.",
+      "reply": "Hi Kevin, our front desk will call you to move your December 22 appointment at 10:30 AM to the following week. We have your FMLA certification form, and Dr. Rivera will review it. We will message you when it is ready.",
       "answers": [
         {
           "ask": "A1",
-          "sentence": "Our front desk will call you to move your December 22 follow-up with Dr. Rivera to the following week."
+          "sentence": "our front desk will call you to move your December 22 appointment at 10:30 AM to the following week."
         },
         {
           "ask": "A2",
-          "sentence": "Our front desk will call you to move your December 22 follow-up with Dr. Rivera to the following week."
+          "sentence": "our front desk will call you to move your December 22 appointment at 10:30 AM to the following week."
         },
         {
           "ask": "A3",
-          "sentence": "We also have your FMLA form on file and it has not been completed yet."
-        },
-        {
-          "ask": "A4",
-          "sentence": "Dr. Rivera will review and complete it, and we will let you know when it is ready."
+          "sentence": "We have your FMLA certification form, and Dr. Rivera will review it."
         }
       ],
       "cites": [

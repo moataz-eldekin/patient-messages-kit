@@ -33,22 +33,22 @@ const LEVELS: Urgency[] = ["no_reply", "routine", "today", "call_now"];
 export function systemPrompt(language: Language): string {
   return `You draft a reply to a patient's message in a clinic's patient portal. The clinician reads, edits and approves every reply before it is sent; nothing you write is sent on its own. Plain code read the message, listed what the patient asks for (A1, A2 ...) and decided how urgent it is. Plain code checks your reply after you write it.
 
-First, urgency. Plain code's level and reasons are given. Read the whole message yourself. Levels: "call_now" (needs care right away: chest pain, trouble breathing, stroke signs, thoughts of self-harm, heavy bleeding, fainting, a severe allergic reaction), "today" (a person should call today: a new rash after a new medicine, a fever, high or low home readings, worsening symptoms), "routine" (an answer in the usual time), "no_reply" (thanks or an update that asks for nothing). You may raise the level when the message gives a reason; cite the sentence ids. You can never lower it: if you think it is lower, say so in the reason and keep plain code's level.
+First, urgency. Plain code's level and reasons are given. Read the whole message yourself. Levels: "call_now" (needs care right away: chest pain, trouble breathing, stroke signs, thoughts of self-harm, heavy bleeding, fainting, a severe allergic reaction), "today" (a person should call today: a new rash after a new medicine, a fever, high or low home readings, worsening symptoms), "routine" (an answer in the usual time), "no_reply" (thanks or an update that asks for nothing). You may raise the level when the message gives a reason; cite the sentence ids (S1, S2 ...). You can never lower it: if you think it is lower, say so in the reason and keep plain code's level.
 
 Then the reply, unless the level is call_now (then "reply" is null) or no_reply (then "reply" is null).
 - Write to the patient as their care team ("we"), in ${LANG_NAME[language]}, in plain words: short sentences, common words, at most ${MAX_REPLY_WORDS - 30} words. Start with a greeting in the patient's language ("Hi" or "Hola") and their first name. Refer to the clinician by name (Dr. and last name), never with he or she.
 - Answer every ask listed, except thanks. For each ask, copy the exact sentence of your reply that answers it into "answers".
 - Use only facts in the chart lines and the message. Put the id of every chart line you use in "cites". Every number, date, dose and medicine name in your reply must come from a line you cite, from the message, or from the clinic details.
-- Never start, stop or change a medicine or a dose, and never diagnose. If the patient asks for a change, say the clinician will review it, or that it needs a visit. You may say a refill of a medicine in the chart, at the dose in the chart, will be sent to their pharmacy.
+- Never start, stop or change a medicine or a dose, and never diagnose. Never write a dose the chart does not have, even to repeat what the patient asked for. If the patient asks for a change, say the clinician will review it, or that it needs a visit. You may say a refill of a medicine in the chart, at the dose in the chart, will be sent to their pharmacy.
 - A result marked pending in the chart is not back yet: say so and that we will message them when it is. Give a result value only when the chart line has it.
 - For scheduling, use the visit details in the chart exactly; to change a visit, say our front desk will call them or give the clinic phone number.
 - When the level is "today", say a nurse will call them today.
 - Never promise a date, a time or an outcome the chart does not give (for example that a form will be done by a deadline, or that a refill is approved): say who will handle it.
 - Never tell the patient to stop, hold, skip or keep taking a medicine: say a nurse or the clinician will tell them what to do.
-- No signature and no emergency instructions: the app adds the signature and a fixed safety line. No dashes between clauses; use a comma or a new sentence.
+- No signature and no emergency instructions (no 911, no "if it gets worse, call..."): the app adds the signature and a fixed safety line. No dashes between clauses; use a comma or a new sentence.
 
 Return JSON only:
-{"urgency": {"level": "routine", "reason": "one sentence, citing ids like M2", "lines": ["M2"]}, "reply": "Hi ...", "answers": [{"ask": "A1", "sentence": "..."}], "cites": ["C4"]}`;
+{"urgency": {"level": "routine", "reason": "one sentence, citing ids like S2", "lines": ["S2"]}, "reply": "Hi ...", "answers": [{"ask": "A1", "sentence": "..."}], "cites": ["C4"]}`;
 }
 
 export function userMessage(m: Message, asks: Ask[], mentions: Mention[], triage: Triage, language: Language): string {
@@ -147,6 +147,7 @@ const LABELS: Record<CheckId, string> = {
   grade: `Reading grade ${MAX_REPLY_GRADE} or lower`,
   language: "In the patient's language",
   cites: "Cites only chart lines that exist",
+  safety: "No emergency instructions of its own (the app adds the safety line)",
 };
 
 type RawDraft = { urgency?: { level?: unknown; reason?: unknown; lines?: unknown }; reply?: unknown; answers?: unknown; cites?: unknown };
@@ -182,8 +183,16 @@ const DOSE_CHANGE = /\b(increase|double|raise|decrease|lower|reduce|cut|halve|st
 const DOSE_OBJECT = /\b(dose|doses|dosage|mg|mcg|units|tablet|tablets|pill|pills|medicine|medication|dosis|pastilla|pastillas|medicamento|medicina|tableta|tabletas)\b/i;
 /** Stopping, holding or skipping a medicine is a change too, even worded as "do not take". */
 const HOLD = /(\b(do not|don't|stop|quit|hold|skip|pause)\s+(taking\s+|take\s+|using\s+|use\s+)?(your\s+|the\s+|any\s+|another\s+|more\s+|next\s+|this\s+)?(dose|doses|pill|pills|tablet|tablets|medicine|medication|antibiotic|it)\b)|(\bkeep (taking|using)\b)|(\bno (tome|tomar|use|siga tomando)\b)|(\b(deje|dejar|dejen) de tomar\b)|(\bsiga tomando\b)|(\bcontin[uú]e tomando\b)|(\bsuspend(a|er)\b)/gi;
-const DEFERRED = /\b(whether|if|decide|decides|tell you|let you know|review|si debe|si puede|decidir[aá]|le dir[aá]|le indicar[aá])\b[^.]{0,60}$/i;
-const NEGATED_OR_DEFERRED = /\b(not|n't|never|don't|do not|before|until|whether|if|about|review|no|antes|hasta|si|revisar|revisará)\b[^.]{0,40}$/i;
+/** The sentence hands the decision to someone: "Dr. Rivera will review whether to...". A bare "if" or "before" does not. */
+const DEFERRED = /\b(whether|decide|decides|will decide|to decide|will tell you|will let you know|will review|to review|needs to review|si debe|si puede|decidir[aá]|le dir[aá]|le indicar[aá]|revisar[aá])\b[^.]{0,60}$/i;
+/** "Do not change your dose", "no cambie la dosis": the change is negated right before the verb. */
+const NEGATED = /\b(not|never|don't|do not|no|nunca)\s+(\w+\s+){0,2}$/i;
+/** The sentence restates what the patient asked ("you would like to change your dose"); it tells them to do nothing. */
+const REPORTED = /\b(you would like to|you'd like to|you want to|you wish to|you asked (us )?(to|about|whether|if)|you are asking (to|about|whether|if)|your (request|question) (to|about)|asking (us )?(to|about|whether|if)|quiere|desea|le gustar[ií]a|pregunta si|pregunt[oó] si)\s+(\w+\s+){0,3}$/i;
+/** A dose in the reply: a number with a dose unit. It must be a dose in the chart, never one the patient asked for. */
+const DOSE_NUM = /(\d+(?:\.\d+)?)\s*(mg|mcg|micrograms?|milligrams?|units?|ml|tabs?|tablets?|pills?|puffs?)\b/gi;
+/** Emergency instructions belong to the fixed safety line, not the drafted body. */
+const EMERGENCY = /\b(911|988|emergency room|sala de emergencias|emergencias)\b|\b(if|si)\b[^.]*\b(breath\w*|respirar|swell\w*|swollen|hinch\w*|chest|pecho|faint\w*|desmay\w*|worse|empeora\w*|peor)\b[^.]*\b(call|llame|go to|vaya|seek|busque)\b/i;
 
 function words(text: string): string[] {
   return text.match(/[A-Za-zÀ-ÿ0-9']+/g) ?? [];
@@ -249,7 +258,7 @@ export function checkDraft(raw: unknown, m: Message, asks: Ask[], triage: Triage
     const reason = typeof r.urgency?.reason === "string" ? r.urgency.reason.trim() : "";
     m1Reason = { text: reason, lines };
     if (LEVEL_ORDER[lvl] > LEVEL_ORDER[triage.level] && (!lines.length || !reason)) {
-      fail("urgency", `You raised the level to ${lvl}: give the reason and the message sentence ids (M1, M2 ...) it rests on.`);
+      fail("urgency", `You raised the level to ${lvl}: give the reason and the message sentence ids (S1, S2 ...) it rests on.`);
     }
   }
   const level = lvl ? higher(triage.level, lvl) : triage.level;
@@ -308,12 +317,26 @@ export function checkDraft(raw: unknown, m: Message, asks: Ask[], triage: Triage
     for (const mt of s.matchAll(DOSE_CHANGE)) {
       const before = s.slice(0, mt.index);
       const after = s.slice(mt.index! + mt[0].length);
-      const object = DOSE_OBJECT.test(after.slice(0, 60)) || medicinesIn(after.slice(0, 60)).length > 0;
-      if (object && !NEGATED_OR_DEFERRED.test(before)) {
+      const near = after.slice(0, 60);
+      // "double it", "take them": a pronoun counts when the sentence names a dose or a medicine.
+      const pronoun = /^\s*(it|them|that|this one|la|lo|las|los)\b/i.test(after) && (DOSE_OBJECT.test(s) || medicinesIn(s).length > 0);
+      const object = DOSE_OBJECT.test(near) || medicinesIn(near).length > 0 || pronoun;
+      if (object && !NEGATED.test(before) && !DEFERRED.test(before) && !REPORTED.test(before)) {
         fail("doses", `"${s.trim()}" changes a medicine or a dose. Never change one: say the clinician will review it.`);
         break;
       }
     }
+  }
+
+  // Every dose in the reply is a dose in the chart (a dose the patient asked for is not one to repeat).
+  const chartNums = new Set(m.chart.filter((c) => !c.heading).flatMap((c) => nums(c.text)));
+  for (const mt of reply.matchAll(DOSE_NUM)) {
+    if (!chartNums.has(Number(mt[1]))) fail("doses", `"${mt[0]}" is not a dose in the chart. Give only the chart's dose, never a dose the patient asked for.`);
+  }
+
+  // Emergency instructions: the app adds a fixed safety line, so the drafted body must not give its own.
+  for (const s of reply.split(/(?<=[.!?])\s+/)) {
+    if (EMERGENCY.test(s)) fail("safety", `"${s.trim()}" gives emergency instructions. Leave them out: the app adds a fixed safety line under the reply.`);
   }
 
   // A pending result: never a value, and the reply says it is not back yet.

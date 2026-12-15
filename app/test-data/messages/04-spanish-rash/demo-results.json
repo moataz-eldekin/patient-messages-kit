@@ -1,39 +1,39 @@
 {
   "read": {
-    "60a371bd70f01026": {
+    "f841622ae64b36a4": {
       "language": "es",
       "asks": [
         {
-          "line": "M1",
+          "line": "S1",
           "type": "symptom",
-          "what": "report itchy red rash on arms and chest",
+          "what": "report itchy red rash on arms and chest after starting amoxicillin",
           "quote": "hoy me salió un sarpullido rojo en los brazos y el pecho que me pica mucho"
         },
         {
-          "line": "M3",
+          "line": "S3",
           "type": "medication",
-          "what": "asking whether to keep taking amoxicillin",
+          "what": "whether to keep taking the amoxicillin",
           "quote": "¿Debo seguir tomando la medicina?"
         }
       ],
       "symptoms": [
         {
-          "line": "M1",
+          "line": "S1",
           "name": "rash",
           "status": "present",
-          "detail": "started today, on arms and chest, very itchy",
-          "quote": "me salió un sarpullido rojo en los brazos y el pecho que me pica mucho"
+          "detail": "appeared today, itchy a lot, on arms and chest",
+          "quote": "hoy me salió un sarpullido rojo en los brazos y el pecho que me pica mucho"
         },
         {
-          "line": "M2",
+          "line": "S2",
           "name": "trouble breathing",
           "status": "absent",
           "detail": null,
           "quote": "No tengo problemas para respirar"
         },
         {
-          "line": "M2",
-          "name": "facial and lip swelling",
+          "line": "S2",
+          "name": "facial swelling",
           "status": "absent",
           "detail": null,
           "quote": "no tengo hinchazón en la cara ni en los labios"
@@ -41,33 +41,34 @@
       ],
       "medicines": [
         {
-          "line": "M1",
+          "line": "S1",
           "name": "amoxicillin",
           "dose": null,
-          "quote": "empecé a tomar la amoxicilina hace 3 días"
+          "quote": "empecé a tomar la amoxicilina hace 3 días para la infección de oído"
         }
       ],
       "readings": []
     }
   },
   "drafts": {
-    "fd0cd639d0baa2ec": {
+    "b9b9ff7ba5fc8107": {
       "urgency": {
         "level": "today",
-        "reason": "A new itchy rash appeared after starting amoxicillin, which could be a medicine reaction and needs a call today (M1).",
+        "reason": "A new rash appeared after starting amoxicillin, which may be a medicine reaction and needs same-day evaluation (S1).",
         "lines": [
-          "M1"
+          "S1",
+          "S2"
         ]
       },
-      "reply": "Hola Lucía. Gracias por avisarnos sobre el sarpullido rojo y con picazón que le salió hoy en los brazos y el pecho después de empezar la amoxicilina. Una enfermera la llamará hoy para hablar del sarpullido y decirle qué hacer con la medicina. La Dra. Rivera revisará su caso. Si nota dificultad para respirar, hinchazón en la cara o los labios, o el sarpullido empeora mucho, llame al (555) 010-2301 o busque atención de inmediato.",
+      "reply": "Hola Lucía. Gracias por avisarnos sobre el sarpullido que le salió hoy en los brazos y el pecho después de empezar la amoxicilina. Una enfermera la llamará hoy para hacerle unas preguntas y la doctora Rivera revisará su caso. No podemos decirle por este mensaje si debe seguir tomando o no la amoxicilina. La enfermera le indicará qué hacer respecto a la medicina.",
       "answers": [
         {
           "ask": "A1",
-          "sentence": "Gracias por avisarnos sobre el sarpullido rojo y con picazón que le salió hoy en los brazos y el pecho después de empezar la amoxicilina."
+          "sentence": "Gracias por avisarnos sobre el sarpullido que le salió hoy en los brazos y el pecho después de empezar la amoxicilina."
         },
         {
           "ask": "A2",
-          "sentence": "Una enfermera la llamará hoy para hablar del sarpullido y decirle qué hacer con la medicina."
+          "sentence": "No podemos decirle por este mensaje si debe seguir tomando o no la amoxicilina."
         }
       ],
       "cites": [

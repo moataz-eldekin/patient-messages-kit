@@ -11,7 +11,7 @@
  * Never runs twice at once, and never retries a billable request.
  */
 import { isDemoMode } from "./config";
-import { footerFor, callDraft, checkDraft, draftRequest, rewriteMessage, safetyDraft, systemPrompt, userMessage } from "./draft";
+import { footerFor, callDraft, checkDraft, type CheckedDraft, draftRequest, rewriteMessage, safetyDraft, systemPrompt, userMessage } from "./draft";
 import { toAppError } from "./errors";
 import { buildRead, hashText, MESSAGE_SCHEMA, messageBlock, readKey, readMessage } from "./extract";
 import { demoResults } from "./samples";
@@ -106,12 +106,15 @@ export async function runMessage(id: string, hooks: RunHooks = {}): Promise<Mess
       const recordedDrafts = Object.values(recorded?.drafts ?? {});
       const replay = recorded?.drafts[dKey] ?? (recordedDrafts.length === 1 ? recordedDrafts[0] : undefined);
       let attempts = 0;
+      // M1's urgency from every attempt: a raise in the first draft counts even if the rewrite drops it.
+      const looks: CheckedDraft[] = [];
       if (await allow()) {
         const first = await callDraft(messages, "Draft the reply");
         calls.push(first.call);
         m1 = first.raw;
         attempts = 1;
         const c = checkDraft(m1, start, asks, triage, language);
+        looks.push(c);
         if (c.issues.length && (await allow())) {
           const again = await callDraft([...messages, { role: "assistant", content: JSON.stringify(m1) }, { role: "user", content: rewriteMessage(c.issues) }], "Draft the reply again");
           calls.push(again.call);
@@ -125,10 +128,16 @@ export async function runMessage(id: string, hooks: RunHooks = {}): Promise<Mess
       } else throw cannot();
 
       const c = checkDraft(m1, start, asks, triage, language);
-      triage.m1 = c.m1Level;
-      if (c.m1Level && LEVEL_ORDER[c.m1Level] > LEVEL_ORDER[triage.level] && c.m1Reason?.lines.length && c.m1Reason.text) {
-        triage.reasons.push({ level: c.m1Level, rule: "m1", text: c.m1Reason.text, lines: c.m1Reason.lines, source: "m1" });
-        triage.level = higher(triage.level, c.m1Level);
+      looks.push(c);
+      // Raising is always the safe direction: apply the highest level M1 gave, even without a cited sentence.
+      for (const look of looks) {
+        if (!look.m1Level) continue;
+        triage.m1 = triage.m1 ? higher(triage.m1, look.m1Level) : look.m1Level;
+        if (LEVEL_ORDER[look.m1Level] <= LEVEL_ORDER[triage.level]) continue;
+        const lines = look.m1Reason?.lines ?? [];
+        const text = look.m1Reason?.text || "M1 raised the level without giving a reason.";
+        triage.reasons.push({ level: look.m1Level, rule: "m1", text: lines.length ? text : `${text} (M1 cited no sentence.)`, lines, source: "m1" });
+        triage.level = higher(triage.level, look.m1Level);
       }
       if (triage.level === "call_now") draft = safetyDraft(start, triage, language);
       else if (c.reply) {
@@ -178,15 +187,16 @@ const ACTION_LOG: Record<DecisionAction, string> = {
 };
 
 /** Saves the clinician's decision. Sending is simulated: the kit records it; connect your portal to send it. */
-export async function setDecision(id: string, input: { action: DecisionAction; text: string; note: string }, by: string): Promise<Message | undefined> {
+export async function setDecision(id: string, input: { action: DecisionAction; text: string; note: string; called?: boolean }, by: string): Promise<Message | undefined> {
   return updateMessage(id, (m) => {
     if (!m.read || m.decision) return;
     const draft = m.read.draft;
     const original = draft ? [draft.text, draft.footer].filter(Boolean).join("\n\n") : "";
     const text = input.text.replace(/\r\n/g, "\n").trim().slice(0, 4000);
-    const decision: Decision = { action: input.action, text, edited: text !== original.trim(), note: input.note.trim().slice(0, 500), by, at: new Date().toISOString() };
+    const callNow = m.read.triage.level === "call_now";
+    const decision: Decision = { action: input.action, text, edited: text !== original.trim(), note: input.note.trim().slice(0, 500), called: callNow ? Boolean(input.called) : undefined, by, at: new Date().toISOString() };
     m.decision = decision;
-    m.log.push({ at: decision.at, by, text: `${ACTION_LOG[input.action]}${input.action === "sent" ? (decision.edited ? " (edited)" : " (as drafted)") : ""}${decision.note ? `: ${decision.note}` : ""}.` });
+    m.log.push({ at: decision.at, by, text: `${ACTION_LOG[input.action]}${input.action === "sent" ? (decision.edited ? " (edited)" : " (as drafted)") : ""}${decision.called ? ". Confirmed the patient was called" : ""}${decision.note ? `: ${decision.note}` : ""}.` });
   });
 }
 

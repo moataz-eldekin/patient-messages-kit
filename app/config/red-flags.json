@@ -24,7 +24,6 @@
       "keys": [
         "slurred speech",
         "facial droop",
-        "face drooping",
         "weakness on one side",
         "numbness on one side",
         "sudden confusion",
@@ -57,9 +56,7 @@
         "throat swelling",
         "lip swelling",
         "tongue swelling",
-        "face swelling",
-        "facial swelling",
-        "swelling of the face"
+        "face swelling"
       ]
     },
     {
@@ -238,6 +235,10 @@
       "pattern": "\\b(bleed|bleeding|bled|bloody|blood in|blood from|coughing up blood|vomiting blood|throwing up blood)\\b"
     },
     {
+      "text": "swelling",
+      "pattern": "\\b(swollen|swelling|throat (is )?closing|can'?t breathe)\\b"
+    },
+    {
       "text": "pecho (chest)",
       "pattern": "\\bpecho\\b"
     },
@@ -252,6 +253,10 @@
     {
       "text": "desmayo (fainting)",
       "pattern": "\\b(desmay)"
+    },
+    {
+      "text": "hinchazón (swelling)",
+      "pattern": "(hinchaz|hinchad)"
     }
   ]
 }

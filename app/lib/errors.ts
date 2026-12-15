@@ -58,12 +58,12 @@ export function describeSullyError(input: {
         message: "Sully reported a billing conflict. If it keeps happening, contact Sully support with the request ID.",
       };
     case 413:
-      return { ...base, title: "File too large", message: "Audio files can be at most 100 MiB." };
+      return { ...base, title: "Too large", message: "The text sent to Sully is too large. Shorten the message or the chart." };
     case 422:
       return {
         ...base,
-        title: "Audio could not be read",
-        message: "The audio needs readable duration metadata between 0 and 24 hours. Try converting it to MP3 or WAV.",
+        title: "Sully could not process the request",
+        message: "Sully could not read the text it was sent. Check the request in the API calls panel.",
       };
     case 429:
       return { ...base, title: "Too many requests", message: "Sully is rate limiting this account. Wait a moment, then try again." };

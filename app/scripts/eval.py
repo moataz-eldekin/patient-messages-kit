@@ -4,7 +4,7 @@ test-data/messages/<slug>/expected.json.
 Start the app first (npm run dev) with your Sully keys in .env.local, then:
     python3 scripts/eval.py                   # all 8 messages
     python3 scripts/eval.py --only 01,04      # some of them (prefixes)
-    python3 scripts/eval.py --record-demo     # also save demo-results.json for demo mode
+    python3 scripts/eval.py --record-demo     # also save demo-results.json (the first passing run of each sample)
     python3 scripts/eval.py --runs 3          # each message 3 times (fresh each time)
 
 Every run adds the sample again, so Text to JSON and M1 are paid each time.
@@ -141,6 +141,7 @@ def main():
     only = [p for p in args.only.split(",") if p]
     slugs = sorted(s for s in os.listdir(SAMPLES) if os.path.isdir(os.path.join(SAMPLES, s)) and (not only or any(s.startswith(p) for p in only)))
     rows, total_t2j, total_m1, passed, n = [], 0.0, 0.0, 0, 0
+    recorded = set()  # demo mode replays the first passing run of each sample
     for run_i in range(args.runs):
         for slug in slugs:
             exp = json.load(open(os.path.join(SAMPLES, slug, "expected.json")))
@@ -162,7 +163,8 @@ def main():
             print(f"{slug} run {run_i + 1}: {'PASS' if ok else 'FAIL'} {level} (rules {plain}) {secs:.1f}s {'; '.join(fails)}")
             if (d or {}).get("text"):
                 print("   " + d["text"].replace("\n", " ")[:400])
-            if args.record_demo and ok and run_i == 0:
+            if args.record_demo and ok and slug not in recorded:
+                recorded.add(slug)
                 r = msg["read"]
                 rec = {"read": {r["key"]: r["raw"]}, "drafts": {r["draftKey"]: r["m1"]} if r.get("draftKey") and r.get("m1") is not None else {}}
                 json.dump(rec, open(os.path.join(SAMPLES, slug, "demo-results.json"), "w"), indent=2, ensure_ascii=False)

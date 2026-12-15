@@ -41,7 +41,7 @@ Change both passwords before anyone else can reach the app.
 
 | Path | What it is |
 |---|---|
-| `lib/parse.ts` | The message into sentences M1, M2 ...; the chart snapshot into lines C1, C2 ... under their headings |
+| `lib/parse.ts` | The message into sentences S1, S2 ...; the chart snapshot into lines C1, C2 ... under their headings |
 | `lib/extract.ts` | The Text to JSON schema (asks, symptoms with has or denies, medicines, home readings, exact words) and the plain-code read of its answer |
 | `lib/urgency.ts` | The urgency rules from `config/red-flags.json` |
 | `lib/draft.ts` | M1's prompt, the fixed replies and footers, and every plain-code check on the draft |

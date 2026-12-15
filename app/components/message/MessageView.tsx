@@ -59,7 +59,7 @@ export function MessageView({ initialMessage, readOnly, formerProvider, demo }: 
       router.push("/");
       router.refresh();
     });
-  const decide = (action: DecisionAction, text: string, note: string) => act(async () => setMessage((await postJson<MessageResponse>(`/api/messages/${message.id}/decide`, { action, text, note })).message));
+  const decide = (action: DecisionAction, text: string, note: string, called: boolean) => act(async () => setMessage((await postJson<MessageResponse>(`/api/messages/${message.id}/decide`, { action, text, note, called })).message));
   const reopen = () => act(async () => setMessage((await postJson<MessageResponse>(`/api/messages/${message.id}/decide`, { reopen: true })).message));
 
   const first = message.patient.name.split(" ")[0];
@@ -125,7 +125,7 @@ export function MessageView({ initialMessage, readOnly, formerProvider, demo }: 
                   {message.run.status === "error" ? <RotateCcw aria-hidden className="h-4 w-4" strokeWidth={1.5} /> : <Play aria-hidden className="h-4 w-4" strokeWidth={1.5} />}
                   {message.run.status === "error" ? "Try again" : "Read and draft"}
                 </Button>
-                <span className="text-[12px] text-graphite">{message.demo ? "Demo mode: nothing is sent." : cached ? "Already read: only M1 is paid." : "About $0.06: one Text to JSON request and one or two M1 calls."}</span>
+                <span className="text-[12px] text-graphite">{message.demo ? "Demo mode: nothing is sent." : cached ? "Already read: only M1 is paid." : "About $0.05: one Text to JSON request and up to two small M1 calls."}</span>
               </div>
             </div>
           ) : null}
@@ -189,7 +189,7 @@ function UrgencyCard({ read }: { read: Read }) {
         <ul className="flex flex-col gap-1.5 text-[14px]">
           {t.reasons.map((r, i) => (
             <li key={`${r.rule}-${i}`} className="flex flex-wrap items-baseline gap-2">
-              <span className={`rounded-[4px] px-1.5 font-mono text-[12px] ${urgent ? "bg-paper/15" : "bg-cream"}`}>{r.lines.join(", ")}</span>
+              {r.lines.length ? <span className={`rounded-[4px] px-1.5 font-mono text-[12px] ${urgent ? "bg-paper/15" : "bg-cream"}`}>{r.lines.join(", ")}</span> : null}
               <span>{r.text}</span>
               <span className={urgent ? "text-paper/70" : "text-graphite"}>
                 ({URGENCY_LABELS[r.level].toLowerCase()}, {r.source === "rule" ? `rule ${r.rule}` : "M1"})
@@ -251,11 +251,13 @@ function AsksCard({ read, picked, onPick }: { read: Read; picked: string | null;
   );
 }
 
-function ReplyCard({ message, read, readOnly, busy, onDecide, onReopen }: { message: Message; read: Read; readOnly: boolean; busy: boolean; onDecide: (a: DecisionAction, text: string, note: string) => void; onReopen: () => void }) {
+function ReplyCard({ message, read, readOnly, busy, onDecide, onReopen }: { message: Message; read: Read; readOnly: boolean; busy: boolean; onDecide: (a: DecisionAction, text: string, note: string, called: boolean) => void; onReopen: () => void }) {
   const d = read.draft;
   const original = d ? [d.text, d.footer].filter(Boolean).join("\n\n") : "";
   const [text, setText] = useState(message.decision?.text ?? original);
   const [note, setNote] = useState("");
+  const [called, setCalled] = useState(false);
+  const callNow = read.triage.level === "call_now";
   const decided = message.decision;
   const edited = text.trim() !== original.trim();
   const failed = d?.checks.filter((c) => !c.pass) ?? [];
@@ -275,7 +277,7 @@ function ReplyCard({ message, read, readOnly, busy, onDecide, onReopen }: { mess
     <div className="flex flex-col gap-4 rounded-[16px] border border-ink bg-paper p-6 md:p-8">
       <div className="flex flex-col gap-1">
         <h2 className="text-[20px] font-medium">{decided ? `${ACTION_LABELS[decided.action]} by ${decided.by}` : title}</h2>
-        <p className="text-[14px] text-graphite">{decided ? `${formatDate(decided.at)}${decided.action === "sent" ? (decided.edited ? ", edited before sending" : ", as drafted") : ""}${decided.note ? `. Note: ${decided.note}` : ""}. Sending is recorded here; connect your portal to deliver it.` : blurb}</p>
+        <p className="text-[14px] text-graphite">{decided ? `${formatDate(decided.at)}${decided.action === "sent" ? (decided.edited ? ", edited before sending" : ", as drafted") : ""}${decided.called ? ". The patient was called" : ""}${decided.note ? `. Note: ${decided.note}` : ""}. Sending is recorded here; connect your portal to deliver it.` : blurb}</p>
       </div>
 
       {failed.length && !decided ? (
@@ -324,21 +326,29 @@ function ReplyCard({ message, read, readOnly, busy, onDecide, onReopen }: { mess
         </div>
       ) : (
         <div className="flex flex-col gap-3">
+          {callNow ? (
+            <label className="flex items-start gap-2 rounded-[12px] border border-ink p-3 text-[14px]">
+              <input type="checkbox" checked={called} onChange={(e) => setCalled(e.target.checked)} className="mt-1 h-4 w-4 accent-ink" />
+              <span>
+                <span className="font-medium">I called the patient, or a nurse is calling now.</span> Needed before this message can be closed: a portal reply alone is not enough.
+              </span>
+            </label>
+          ) : null}
           <Input aria-label="Note for the log (optional)" placeholder="Note for the log (optional)" value={note} onChange={(e) => setNote(e.target.value)} />
           <div className="flex flex-wrap gap-2">
-            <Button onClick={() => onDecide("sent", text, note)} disabled={busy || text.trim().length < 10}>
+            <Button onClick={() => onDecide("sent", text, note, called)} disabled={busy || text.trim().length < 10 || (callNow && !called)}>
               <Send aria-hidden className="h-4 w-4" strokeWidth={1.5} />
               {edited ? "Send the edited reply" : "Send the reply"}
             </Button>
-            <Button variant="secondary" onClick={() => onDecide("nurse", text, note)} disabled={busy}>
+            <Button variant="secondary" onClick={() => onDecide("nurse", text, note, called)} disabled={busy || (callNow && !called)}>
               <Stethoscope aria-hidden className="h-4 w-4" strokeWidth={1.5} />
               To the nurse team
             </Button>
-            <Button variant="secondary" onClick={() => onDecide("scheduling", text, note)} disabled={busy}>
+            <Button variant="secondary" onClick={() => onDecide("scheduling", text, note, called)} disabled={busy || (callNow && !called)}>
               <CalendarClock aria-hidden className="h-4 w-4" strokeWidth={1.5} />
               To scheduling
             </Button>
-            <Button variant="secondary" onClick={() => onDecide("no_reply", text, note)} disabled={busy}>
+            <Button variant="secondary" onClick={() => onDecide("no_reply", text, note, called)} disabled={busy || (callNow && !called)}>
               <Archive aria-hidden className="h-4 w-4" strokeWidth={1.5} />
               Close, no reply
             </Button>

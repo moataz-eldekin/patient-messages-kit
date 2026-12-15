@@ -1,5 +1,5 @@
 /**
- * Step 1, in plain code: split the patient's message into sentences (M1, M2 ...) and the chart snapshot into
+ * Step 1, in plain code: split the patient's message into sentences (S1, S2 ...) and the chart snapshot into
  * lines (C1, C2 ...), so every ask, every urgency reason and every fact in the reply can point at its source.
  *
  * The chart snapshot is plain text or markdown: a heading ("## Medications", "Allergies:") starts a section and
@@ -24,7 +24,7 @@ export function parseMessage(raw: string): MessageLine[] {
   const out: MessageLine[] = [];
   for (const para of raw.replace(/\r\n/g, "\n").split("\n")) {
     if (!para.trim()) continue;
-    for (const s of sentences(para.trim())) out.push({ id: `M${out.length + 1}`, n: out.length + 1, text: s });
+    for (const s of sentences(para.trim())) out.push({ id: `S${out.length + 1}`, n: out.length + 1, text: s });
   }
   return out;
 }

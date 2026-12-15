@@ -26,7 +26,7 @@ export default async function InboxPage() {
     <div className="flex flex-col">
       <section className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-6 pt-10 pb-12 md:flex-row md:items-end md:justify-between">
         <PageHeading before={isAdmin ? "Every inbox," : "Your patient"} highlight={isAdmin ? "read only" : "messages"}>
-          Plain code reads each message for red flags before anything else, so the urgent ones come first. Sully M1 drafts a short reply from the chart and plain code checks every fact in it. You edit, then send it or hand it to the nurse or scheduling team. Nothing is sent on its own.
+          Plain code sets each message&apos;s urgency from red-flag rules before any reply is drafted, so the urgent ones come first. Sully M1 drafts a short reply from the chart and plain code checks every fact in it. You edit, then send it or hand it to the nurse or scheduling team. Nothing is sent on its own.
         </PageHeading>
         {isAdmin ? null : <ButtonLink href="/messages/new">Add a message</ButtonLink>}
       </section>

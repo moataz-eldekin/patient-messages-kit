@@ -1,24 +1,24 @@
 {
   "read": {
-    "79c4913e699e3c52": {
+    "9e01b952fec31f15": {
       "language": "en",
       "asks": [
         {
-          "line": "M3",
+          "line": "S3",
           "type": "symptom",
-          "what": "reports a persistent headache",
+          "what": "persistent headache that won't go away",
           "quote": "I have a headache that won't go away."
         },
         {
-          "line": "M5",
-          "type": "symptom",
-          "what": "asks what to do about high blood pressure and headache",
+          "line": "S5",
+          "type": "other",
+          "what": "asking what to do about high blood pressure and headache",
           "quote": "What should I do?"
         }
       ],
       "symptoms": [
         {
-          "line": "M3",
+          "line": "S3",
           "name": "headache",
           "status": "present",
           "detail": "won't go away",
@@ -27,7 +27,7 @@
       ],
       "medicines": [
         {
-          "line": "M4",
+          "line": "S4",
           "name": "amlodipine",
           "dose": null,
           "quote": "I took my amlodipine like always."
@@ -35,10 +35,16 @@
       ],
       "readings": [
         {
-          "line": "M1",
+          "line": "S1",
           "what": "blood pressure",
           "value": "192/118",
           "quote": "I checked my blood pressure this morning and it was 192/118."
+        },
+        {
+          "line": "S2",
+          "what": "blood pressure",
+          "value": "about the same",
+          "quote": "I checked again 10 minutes later and it was about the same."
         }
       ]
     }

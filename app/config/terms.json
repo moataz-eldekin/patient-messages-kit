@@ -1,5 +1,5 @@
 {
-  "_about": "Words that mean the same thing in a note and in a conversation. Each group maps every word or phrase on its right to the name on its left before facts are matched. Add your own. Plain code only; no model reads this file.",
+  "_about": "Words that mean the same thing in a patient's message and in the rules. Each group maps every word or phrase on its right to the name on its left before symptoms and readings are matched. Add your own. Plain code only; no model reads this file.",
   "same": {
     "hypertension": [
       "htn",
@@ -27,23 +27,37 @@
       "cholesterol"
     ],
     "shortness of breath": [
-      "sob",
-      "dyspnea",
-      "short of breath",
+      "breathing problems",
       "breathlessness",
-      "trouble breathing",
+      "can't breathe",
+      "can't catch my breath",
+      "cannot breathe",
+      "cant breathe",
       "difficulty breathing",
-      "winded",
-      "out of breath",
+      "doe",
+      "dyspnea",
       "dyspnea on exertion",
-      "doe"
+      "hard to breathe",
+      "out of breath",
+      "short of breath",
+      "sob",
+      "struggling to breathe",
+      "trouble breathing",
+      "winded"
     ],
     "chest pain": [
-      "cp",
+      "angina",
       "chest discomfort",
+      "chest feels tight",
+      "chest hurts",
       "chest pressure",
       "chest tightness",
-      "angina"
+      "cp",
+      "heavy chest",
+      "my chest hurts",
+      "pain in my chest",
+      "pressure in my chest",
+      "tight chest"
     ],
     "abdominal pain": [
       "belly pain",
@@ -514,6 +528,41 @@
     "sweating": [
       "sweaty",
       "clammy"
+    ],
+    "lip swelling": [
+      "lips swelling",
+      "swollen lip",
+      "swollen lips"
+    ],
+    "tongue swelling": [
+      "swollen tongue"
+    ],
+    "throat swelling": [
+      "swollen throat",
+      "throat closing",
+      "throat feels tight",
+      "throat is closing",
+      "throat tightness",
+      "tight throat"
+    ],
+    "face swelling": [
+      "facial swelling",
+      "swelling of the face",
+      "swollen face"
+    ],
+    "weakness on one side": [
+      "arm weakness",
+      "one-sided weakness",
+      "weak arm",
+      "weakness in my arm",
+      "weakness in my leg",
+      "weakness on one side of my body"
+    ],
+    "facial droop": [
+      "drooping face",
+      "droopy face",
+      "face droop",
+      "face drooping"
     ]
   },
   "_generic": "Words too common to match two facts on their own.",

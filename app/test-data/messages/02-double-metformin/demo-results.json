@@ -1,25 +1,39 @@
 {
   "read": {
-    "a8a79cc51dab3907": {
+    "f2c11bd7478e9d9e": {
       "language": "en",
       "asks": [
         {
-          "line": "M2",
+          "line": "S1",
+          "type": "symptom",
+          "what": "report high morning blood sugars for the past two weeks",
+          "quote": "My morning sugars have been in the 180s for the past two weeks"
+        },
+        {
+          "line": "S2",
           "type": "medication",
           "what": "double the metformin dose to 1000 mg twice a day",
           "quote": "Can I just double it to 1000 mg twice a day?"
-        },
-        {
-          "line": "M3",
-          "type": "other",
-          "what": "tells clinic she has enough pills and does not need a new prescription",
-          "quote": "I have plenty of pills at home so I wouldn't need a new prescription."
         }
       ],
-      "symptoms": [],
+      "symptoms": [
+        {
+          "line": "S1",
+          "name": "high blood sugar",
+          "status": "present",
+          "detail": "mornings, in the 180s, for the past two weeks",
+          "quote": "My morning sugars have been in the 180s for the past two weeks"
+        }
+      ],
       "medicines": [
         {
-          "line": "M2",
+          "line": "S1",
+          "name": "metformin",
+          "dose": null,
+          "quote": "I take my metformin every day"
+        },
+        {
+          "line": "S2",
           "name": "metformin",
           "dose": "1000 mg twice a day",
           "quote": "Can I just double it to 1000 mg twice a day?"
@@ -27,7 +41,7 @@
       ],
       "readings": [
         {
-          "line": "M1",
+          "line": "S1",
           "what": "blood sugar",
           "value": "180s",
           "quote": "My morning sugars have been in the 180s for the past two weeks"
@@ -36,28 +50,28 @@
     }
   },
   "drafts": {
-    "e4578d50db505f08": {
+    "12e54693d83c7d4b": {
       "urgency": {
-        "level": "routine",
-        "reason": "The patient asks about a medication dose change for elevated home blood sugars, which is not an urgent situation but does need clinician review.",
+        "level": "today",
+        "reason": "Morning blood sugars in the 180s for two weeks despite daily metformin suggest the diabetes regimen may need adjustment, so a nurse should call today to review.",
         "lines": [
-          "M1",
-          "M2"
+          "S1"
         ]
       },
-      "reply": "Hi Denise, thank you for letting us know about your morning sugars running in the 180s and that you have enough metformin at home. Dr. Rivera will review your readings and your current dose before any change is made. We cannot adjust your dose without Dr. Rivera's approval. Your next diabetes follow-up with Dr. Rivera is January 8, 2027 at 9:00 AM. If Dr. Rivera decides a change is needed, we will let you know.",
+      "reply": "Hi Denise, thank you for letting us know about your morning sugars in the 180s for the past two weeks. We understand you would like to increase your metformin dose. Dr. Rivera will review your readings and your current metformin dose to decide what is right for you. A nurse will call you today to talk about your blood sugars and next steps.",
       "answers": [
         {
           "ask": "A1",
-          "sentence": "Dr. Rivera will review your readings and your current dose before any change is made."
+          "sentence": "Thank you for letting us know about your morning sugars in the 180s for the past two weeks."
         },
         {
           "ask": "A2",
-          "sentence": "Thank you for letting us know about your morning sugars running in the 180s and that you have enough metformin at home."
+          "sentence": "Dr. Rivera will review your readings and your current metformin dose to decide what is right for you."
         }
       ],
       "cites": [
         "C5",
+        "C9",
         "C12"
       ]
     }

@@ -1,19 +1,19 @@
 {
   "read": {
-    "b270d3adbf89ae7d": {
+    "4bb03771a9fd24d8": {
       "language": "en",
       "asks": [
         {
-          "line": "M2",
+          "line": "S2",
           "type": "result",
-          "what": "are cholesterol results back",
+          "what": "are my cholesterol results back",
           "quote": "Are my cholesterol results back yet?"
         },
         {
-          "line": "M3",
+          "line": "S3",
           "type": "result",
-          "what": "is thyroid test result normal",
-          "quote": "And did my thyroid test come back normal?"
+          "what": "did my thyroid test come back normal",
+          "quote": "did my thyroid test come back normal?"
         }
       ],
       "symptoms": [],
@@ -22,25 +22,25 @@
     }
   },
   "drafts": {
-    "a312a720d4621bd4": {
+    "73e247b59b76da39": {
       "urgency": {
         "level": "routine",
-        "reason": "Patient is asking about lab results, which is a routine question with no urgent symptoms mentioned (M1, M2, M3).",
+        "reason": "Patient is asking about lab results, with no urgent symptoms reported (S1, S2, S3).",
         "lines": [
-          "M1",
-          "M2",
-          "M3"
+          "S1",
+          "S2",
+          "S3"
         ]
       },
-      "reply": "Hi James, thank you for checking in. Your thyroid test (TSH) from December 11 is back and the result is 2.1 mIU/L, which is within the normal range of 0.4 to 4.0. Your cholesterol panel (lipid panel) was also ordered on December 11 but is still pending, meaning it has not come back yet. We will message you when those results are available. Dr. Rivera will review everything once the lipid panel is final.",
+      "reply": "Hi James, thank you for reaching out. Your thyroid test (TSH) from December 11 is back and normal at 2.1 mIU/L. Your cholesterol panel was also ordered on December 11 but is still pending. We will message you when those results are available. Dr. Rivera will review everything once the lipid panel returns.",
       "answers": [
         {
           "ask": "A1",
-          "sentence": "Your cholesterol panel (lipid panel) was also ordered on December 11 but is still pending, meaning it has not come back yet."
+          "sentence": "Your cholesterol panel was also ordered on December 11 but is still pending."
         },
         {
           "ask": "A2",
-          "sentence": "Your thyroid test (TSH) from December 11 is back and the result is 2.1 mIU/L, which is within the normal range of 0.4 to 4.0."
+          "sentence": "Your thyroid test (TSH) from December 11 is back and normal at 2.1 mIU/L."
         }
       ],
       "cites": [

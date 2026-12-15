@@ -60,7 +60,7 @@ export type ToolCall = { id: string; type: "function"; function: { name: string;
 
 // ---------- The message and the chart ----------
 
-/** One sentence of the patient's message. `M3` = the 3rd. */
+/** One sentence of the patient's message. `S3` = the 3rd. */
 export type MessageLine = { id: string; n: number; text: string };
 
 /** One line of the chart snapshot: a list item or a heading. `C4` = the 4th. */
@@ -130,7 +130,7 @@ export type Triage = {
 
 // ---------- Steps 4 and 5: the draft and its checks ----------
 
-export type CheckId = "answers" | "numbers" | "medicines" | "doses" | "pending" | "length" | "grade" | "language" | "cites" | "urgency";
+export type CheckId = "answers" | "numbers" | "medicines" | "doses" | "pending" | "length" | "grade" | "language" | "cites" | "urgency" | "safety";
 export type Issue = { check: CheckId; text: string };
 export type CheckResult = { id: CheckId; label: string; pass: boolean; detail: string };
 
@@ -183,7 +183,16 @@ export type Step<T> = {
 
 /** sent = the reply was approved and sent; nurse / scheduling = handed to that team; no_reply = closed without a reply. */
 export type DecisionAction = "sent" | "nurse" | "scheduling" | "no_reply";
-export type Decision = { action: DecisionAction; text: string; edited: boolean; note: string; by: string; at: string };
+export type Decision = {
+  action: DecisionAction;
+  text: string;
+  edited: boolean;
+  note: string;
+  /** Call now only: the clinician confirmed the patient was called (or a nurse is calling) before closing. */
+  called?: boolean;
+  by: string;
+  at: string;
+};
 
 export type LogEntry = { at: string; by: string; text: string };
 
