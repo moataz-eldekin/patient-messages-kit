@@ -10,22 +10,10 @@
           "quote": "I'm almost out of my lisinopril"
         },
         {
-          "line": "S2",
-          "type": "refill",
-          "what": "send refill to CVS on Main Street",
-          "quote": "Could you send a refill to the CVS on Main Street?"
-        },
-        {
           "line": "S3",
           "type": "symptom",
-          "what": "reporting chest tightness when walking up stairs",
+          "what": "report chest tightness when walking up stairs",
           "quote": "the last few days I've had some chest tightness when I walk up the stairs"
-        },
-        {
-          "line": "S6",
-          "type": "thanks",
-          "what": "thanks",
-          "quote": "Thanks, Robert"
         }
       ],
       "symptoms": [
@@ -33,14 +21,14 @@
           "line": "S3",
           "name": "chest tightness",
           "status": "present",
-          "detail": "last few days, when walking up the stairs at work",
+          "detail": "last few days, when I walk up the stairs at work",
           "quote": "the last few days I've had some chest tightness when I walk up the stairs at work"
         },
         {
           "line": "S4",
           "name": "chest tightness",
           "status": "present",
-          "detail": "goes away after sitting down for a few minutes",
+          "detail": "goes away after I sit down for a few minutes",
           "quote": "It goes away after I sit down for a few minutes"
         }
       ],

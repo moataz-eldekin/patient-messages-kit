@@ -6,7 +6,7 @@
         {
           "line": "S1",
           "type": "scheduling",
-          "what": "move the December 22 10:30 appointment",
+          "what": "move the December 22 at 10:30 appointment because of a work trip",
           "quote": "I need to move my appointment on December 22 at 10:30 because of a work trip"
         },
         {
@@ -18,8 +18,14 @@
         {
           "line": "S3",
           "type": "form",
-          "what": "FMLA paperwork for back surgery recovery, due December 31",
+          "what": "FMLA paperwork for back surgery recovery filled out by December 31",
           "quote": "my employer needs the FMLA paperwork for my back surgery recovery filled out by December 31"
+        },
+        {
+          "line": "S4",
+          "type": "form",
+          "what": "help completing the FMLA paperwork",
+          "quote": "Can you help with that?"
         }
       ],
       "symptoms": [],
@@ -28,27 +34,31 @@
     }
   },
   "drafts": {
-    "d7c0874f9641cd40": {
+    "b60b8c92d1b8bd22": {
       "urgency": {
         "level": "routine",
-        "reason": "The patient is asking to reschedule a routine follow-up and requesting help with FMLA paperwork, with no urgent symptoms reported (S1, S3).",
+        "reason": "The patient is asking to reschedule a routine follow-up and needs help with FMLA paperwork, with no urgent symptoms reported (S1, S3).",
         "lines": [
           "S1",
           "S3"
         ]
       },
-      "reply": "Hi Kevin, our front desk will call you to move your December 22 appointment at 10:30 AM to the following week. We have your FMLA certification form, and Dr. Rivera will review it. We will message you when it is ready.",
+      "reply": "Hi Kevin, we can help with both. Our front desk will call you to move your December 22 at 10:30 AM post-surgery follow-up with Dr. Rivera to the following week. We have your FMLA certification form, and Dr. Rivera will review it. We will message you when it is ready. If you need to reach us sooner, our front desk number is (555) 010-2300.",
       "answers": [
         {
           "ask": "A1",
-          "sentence": "our front desk will call you to move your December 22 appointment at 10:30 AM to the following week."
+          "sentence": "Our front desk will call you to move your December 22 at 10:30 AM post-surgery follow-up with Dr. Rivera to the following week."
         },
         {
           "ask": "A2",
-          "sentence": "our front desk will call you to move your December 22 appointment at 10:30 AM to the following week."
+          "sentence": "Our front desk will call you to move your December 22 at 10:30 AM post-surgery follow-up with Dr. Rivera to the following week."
         },
         {
           "ask": "A3",
+          "sentence": "We have your FMLA certification form, and Dr. Rivera will review it."
+        },
+        {
+          "ask": "A4",
           "sentence": "We have your FMLA certification form, and Dr. Rivera will review it."
         }
       ],

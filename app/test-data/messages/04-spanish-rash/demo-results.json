@@ -21,8 +21,8 @@
           "line": "S1",
           "name": "rash",
           "status": "present",
-          "detail": "appeared today, itchy a lot, on arms and chest",
-          "quote": "hoy me salió un sarpullido rojo en los brazos y el pecho que me pica mucho"
+          "detail": "red rash on arms and chest, very itchy, started today; ear infection treated for 3 days",
+          "quote": "me salió un sarpullido rojo en los brazos y el pecho que me pica mucho"
         },
         {
           "line": "S2",
@@ -51,28 +51,30 @@
     }
   },
   "drafts": {
-    "b9b9ff7ba5fc8107": {
+    "24b24b4b49de0f93": {
       "urgency": {
         "level": "today",
-        "reason": "A new rash appeared after starting amoxicillin, which may be a medicine reaction and needs same-day evaluation (S1).",
+        "reason": "New itchy rash after starting amoxicillin 3 days ago suggests a possible medication reaction that needs same-day evaluation (S1).",
         "lines": [
           "S1",
           "S2"
         ]
       },
-      "reply": "Hola Lucía. Gracias por avisarnos sobre el sarpullido que le salió hoy en los brazos y el pecho después de empezar la amoxicilina. Una enfermera la llamará hoy para hacerle unas preguntas y la doctora Rivera revisará su caso. No podemos decirle por este mensaje si debe seguir tomando o no la amoxicilina. La enfermera le indicará qué hacer respecto a la medicina.",
+      "reply": "Hola Lucía. Vimos su mensaje sobre el sarpullido rojo y con picazón que le salió hoy en los brazos y el pecho después de empezar la amoxicilina. Una enfermera la llamará hoy para hacerle preguntas y decirle qué hacer con la medicina. La Dra. Rivera revisará su caso. Si tiene preguntas mientras espera, puede llamar a la línea de enfermería al (555) 010-2301.",
       "answers": [
         {
           "ask": "A1",
-          "sentence": "Gracias por avisarnos sobre el sarpullido que le salió hoy en los brazos y el pecho después de empezar la amoxicilina."
+          "sentence": "Vimos su mensaje sobre el sarpullido rojo y con picazón que le salió hoy en los brazos y el pecho después de empezar la amoxicilina."
         },
         {
           "ask": "A2",
-          "sentence": "No podemos decirle por este mensaje si debe seguir tomando o no la amoxicilina."
+          "sentence": "Una enfermera la llamará hoy para hacerle preguntas y decirle qué hacer con la medicina."
         }
       ],
       "cites": [
-        "C4"
+        "C2",
+        "C4",
+        "C6"
       ]
     }
   }

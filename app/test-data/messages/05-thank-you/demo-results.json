@@ -6,30 +6,29 @@
         {
           "line": "S1",
           "type": "thanks",
-          "what": "thanks for the visit on Friday",
+          "what": "thanks for the visit",
           "quote": "Thank you so much for seeing me on Friday, Dr. Rivera."
+        },
+        {
+          "line": "S2",
+          "type": "thanks",
+          "what": "update that they are feeling better and using the inhaler",
+          "quote": "I'm feeling better already and I'm using the new inhaler"
         }
       ],
       "symptoms": [],
-      "medicines": [
-        {
-          "line": "S2",
-          "name": "inhaler",
-          "dose": null,
-          "quote": "I'm using the new inhaler the way you showed me."
-        }
-      ],
+      "medicines": [],
       "readings": []
     }
   },
   "drafts": {
-    "fa182947b6736110": {
+    "c83d88f8708d322d": {
       "urgency": {
         "level": "no_reply",
-        "reason": "The patient is thanking Dr. Rivera for the visit and wishing a happy holiday, asking for nothing (S1, S3).",
+        "reason": "The patient is thanking Dr. Rivera for the visit and sharing a positive update with no questions or requests, citing S1 and S2.",
         "lines": [
           "S1",
-          "S3"
+          "S2"
         ]
       },
       "reply": null,

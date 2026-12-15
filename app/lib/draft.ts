@@ -182,17 +182,21 @@ const TEST_NAMES: Array<[RegExp, RegExp]> = [
 const DOSE_CHANGE = /\b(increase|double|raise|decrease|lower|reduce|cut|halve|stop|start|switch|change|add|aumentar|aumente|duplicar|duplique|doblar|disminuir|disminuya|bajar|baje|suspender|suspenda|deje de tomar|dejar de tomar|empiece a tomar|cambiar|cambie)\b/gi;
 const DOSE_OBJECT = /\b(dose|doses|dosage|mg|mcg|units|tablet|tablets|pill|pills|medicine|medication|dosis|pastilla|pastillas|medicamento|medicina|tableta|tabletas)\b/i;
 /** Stopping, holding or skipping a medicine is a change too, even worded as "do not take". */
-const HOLD = /(\b(do not|don't|stop|quit|hold|skip|pause)\s+(taking\s+|take\s+|using\s+|use\s+)?(your\s+|the\s+|any\s+|another\s+|more\s+|next\s+|this\s+)?(dose|doses|pill|pills|tablet|tablets|medicine|medication|antibiotic|it)\b)|(\bkeep (taking|using)\b)|(\bno (tome|tomar|use|siga tomando)\b)|(\b(deje|dejar|dejen) de tomar\b)|(\bsiga tomando\b)|(\bcontin[uú]e tomando\b)|(\bsuspend(a|er)\b)/gi;
-/** The sentence hands the decision to someone: "Dr. Rivera will review whether to...". A bare "if" or "before" does not. */
-const DEFERRED = /\b(whether|decide|decides|will decide|to decide|will tell you|will let you know|will review|to review|needs to review|si debe|si puede|decidir[aá]|le dir[aá]|le indicar[aá]|revisar[aá])\b[^.]{0,60}$/i;
-/** "Do not change your dose", "no cambie la dosis": the change is negated right before the verb. */
-const NEGATED = /\b(not|never|don't|do not|no|nunca)\s+(\w+\s+){0,2}$/i;
-/** The sentence restates what the patient asked ("you would like to change your dose"); it tells them to do nothing. */
+const HOLD = /(\b(do not|don't|stop|quit|hold|skip|pause)\s+(taking\s+|take\s+|using\s+|use\s+)?(your\s+|the\s+|any\s+|another\s+|more\s+|next\s+|this\s+|tonight's\s+|today's\s+|tomorrow's\s+|a\s+)?(dose|doses|pill|pills|tablet|tablets|medicine|medication|antibiotic|it)\b)|(\b(skip|hold|pause)\b[^.,]{0,25}\b(dose|doses|pill|pills|tablet|tablets)\b)|(\bkeep (taking|using)\b)|(\bno (tome|tomar|use|siga tomando)\b)|(\b(deje|dejar|dejen) de tomar\b)|(\bsiga tomando\b)|(\bcontin[uú]e tomando\b)|(\bsuspend(a|er)\b)|(\b(take|tome|tomar)\s+(twice|double|half|an extra|extra|another|el doble|la mitad|otra|una dosis extra)\b)/gi;
+/** Clause breaks: a decision handed to someone in one clause does not cover the next ("..., so double it"). */
+const CLAUSES = /[,;:]|\s(?:so|and|but|then|y|pero|así que|entonces)\s/i;
+/** The clause hands the decision to someone: "Dr. Rivera will review whether to...". A bare "if" or "before" does not. */
+const DEFERRED = /\b(whether|decide|decides|will decide|to decide|if any|any change|si debe|si necesita|si hay|decidir[aá]?|cualquier cambio)\b/i;
+/** "Do not change your dose", "do not make any change", "no cambie la dosis": the negation sits right before the verb. */
+const NEGATED = /\b(not|never|don't|do not|no|nunca)\s+((make|any|a|your|the|hacer|ning[uú]n|ninguna)\s+){0,2}$/i;
+/** The clause restates what the patient asked ("we understand you would like to change your dose"). Not after "if", "since" or "so". */
 const REPORTED = /\b(you would like to|you'd like to|you want to|you wish to|you asked (us )?(to|about|whether|if)|you are asking (to|about|whether|if)|your (request|question) (to|about)|asking (us )?(to|about|whether|if)|quiere|desea|le gustar[ií]a|pregunta si|pregunt[oó] si)\s+(\w+\s+){0,3}$/i;
-/** A dose in the reply: a number with a dose unit. It must be a dose in the chart, never one the patient asked for. */
-const DOSE_NUM = /(\d+(?:\.\d+)?)\s*(mg|mcg|micrograms?|milligrams?|units?|ml|tabs?|tablets?|pills?|puffs?)\b/gi;
+const CONDITIONAL = /\b(if|since|as|because|so|si|como|ya que|porque|cuando|when)\b/i;
+/** A dose in the reply: a number with a dose unit (not mg/dL). It must be a dose on a medicine line of the chart. */
+const DOSE_NUM = /(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(mg(?!\s*\/)|mcg|micrograms?|milligrams?|units?|ml(?!\s*\/)|tabs?|tablets?|pills?|puffs?|pastillas?|tabletas?)\b/gi;
+const doseNumber = (t: string) => Number(t.replace(/,/g, ""));
 /** Emergency instructions belong to the fixed safety line, not the drafted body. */
-const EMERGENCY = /\b(911|988|emergency room|sala de emergencias|emergencias)\b|\b(if|si)\b[^.]*\b(breath\w*|respirar|swell\w*|swollen|hinch\w*|chest|pecho|faint\w*|desmay\w*|worse|empeora\w*|peor)\b[^.]*\b(call|llame|go to|vaya|seek|busque)\b/i;
+const EMERGENCY = /\b(911|988|emergency room|sala de emergencias|emergencias)\b|\b(if|si)\b[^.]*\b(breath(?!\w*\s+test)\w*|respirar|swell\w*|swollen|hinch\w*|chest|pecho|faint\w*|desmay\w*)\b[^.]*(?<!\b(will|'ll|to|va a|le|lo|la)\s)\b(call|llame|go to|vaya|seek|busque)\b(?!\s+you\b)/i;
 
 function words(text: string): string[] {
   return text.match(/[A-Za-zÀ-ÿ0-9']+/g) ?? [];
@@ -309,29 +313,52 @@ export function checkDraft(raw: unknown, m: Message, asks: Ask[], triage: Triage
 
   // No dose or medicine change (a change the clinician will review, or a "do not change", is fine).
   for (const s of reply.split(/(?<=[.!?])\s+/)) {
-    const hold = [...s.matchAll(HOLD)].find((mt) => !DEFERRED.test(s.slice(0, mt.index)));
+    const hold = [...s.matchAll(HOLD)].find((mt) => {
+      // The clause that holds the words must hand the decision to someone ("a nurse will tell you whether to keep taking it").
+      const upto = s.slice(0, mt.index! + mt[0].length);
+      const clause = upto.split(CLAUSES).pop() ?? upto;
+      return !DEFERRED.test(clause);
+    });
     if (hold) {
       fail("doses", `"${s.trim()}" tells the patient to stop, hold or keep taking a medicine. Never decide that: say a nurse or the clinician will tell them what to do.`);
       continue;
     }
-    for (const mt of s.matchAll(DOSE_CHANGE)) {
-      const before = s.slice(0, mt.index);
-      const after = s.slice(mt.index! + mt[0].length);
-      const near = after.slice(0, 60);
-      // "double it", "take them": a pronoun counts when the sentence names a dose or a medicine.
-      const pronoun = /^\s*(it|them|that|this one|la|lo|las|los)\b/i.test(after) && (DOSE_OBJECT.test(s) || medicinesIn(s).length > 0);
-      const object = DOSE_OBJECT.test(near) || medicinesIn(near).length > 0 || pronoun;
-      if (object && !NEGATED.test(before) && !DEFERRED.test(before) && !REPORTED.test(before)) {
+    const sentenceNamesMed = DOSE_OBJECT.test(s) || medicinesIn(s).length > 0;
+    const clauses: string[] = [];
+    for (const piece of s.split(CLAUSES)) if (piece !== undefined) clauses.push(piece);
+    let flagged = false;
+    for (const clause of clauses) {
+      for (const mt of clause.matchAll(DOSE_CHANGE)) {
+        const before = clause.slice(0, mt.index);
+        const after = clause.slice(mt.index! + mt[0].length);
+        // "double it", "take them": a pronoun counts when the sentence names a dose or a medicine.
+        const pronoun = /^\s*(it|them|that|this one|la|lo|las|los)\b/i.test(after) && sentenceNamesMed;
+        const object = DOSE_OBJECT.test(after.slice(0, 60)) || medicinesIn(after.slice(0, 60)).length > 0 || pronoun;
+        if (!object) continue;
+        if (NEGATED.test(before)) continue;
+        if (DEFERRED.test(clause)) continue;
+        if (REPORTED.test(before) && !CONDITIONAL.test(before)) continue;
         fail("doses", `"${s.trim()}" changes a medicine or a dose. Never change one: say the clinician will review it.`);
+        flagged = true;
         break;
       }
+      if (flagged) break;
     }
   }
 
   // Every dose in the reply is a dose in the chart (a dose the patient asked for is not one to repeat).
-  const chartNums = new Set(m.chart.filter((c) => !c.heading).flatMap((c) => nums(c.text)));
-  for (const mt of reply.matchAll(DOSE_NUM)) {
-    if (!chartNums.has(Number(mt[1]))) fail("doses", `"${mt[0]}" is not a dose in the chart. Give only the chart's dose, never a dose the patient asked for.`);
+  // Doses are matched per medicine: a sentence about metformin may only give a metformin dose from the chart.
+  const WORDS: Record<string, string> = { one: "1", two: "2", three: "3", four: "4", half: "0.5", una: "1", uno: "1", dos: "2", tres: "3" };
+  const withDigits = (t: string) => t.replace(/\b(one|two|three|four|half|una|uno|dos|tres)\b(?=\s+(tablets?|pills?|puffs?|tabs?|pastillas?|tabletas?)\b)/gi, (w) => WORDS[w.toLowerCase()]);
+  const medLines = m.chart.filter((c) => !c.heading && /medic|medicamento/i.test(c.section));
+  const dosesOf = (lines: typeof medLines) => new Set(lines.flatMap((c) => [...withDigits(c.text).matchAll(DOSE_NUM)].map((d) => doseNumber(d[1]))));
+  for (const s of reply.split(/(?<=[.!?])\s+/)) {
+    const meds = medicinesIn(s);
+    const own = meds.length ? medLines.filter((c) => medicinesIn(c.text).some((x) => meds.includes(x))) : medLines;
+    const allowedDoses = dosesOf(own.length ? own : medLines);
+    for (const mt of s.matchAll(DOSE_NUM)) {
+      if (!allowedDoses.has(doseNumber(mt[1]))) fail("doses", `"${mt[0]}" is not a dose in the chart${meds.length ? ` for ${meds.join(", ")}` : ""}. Give only the chart's dose, never a dose the patient asked for.`);
+    }
   }
 
   // Emergency instructions: the app adds a fixed safety line, so the drafted body must not give its own.

@@ -6,13 +6,13 @@
         {
           "line": "S2",
           "type": "result",
-          "what": "are my cholesterol results back",
+          "what": "are cholesterol results back",
           "quote": "Are my cholesterol results back yet?"
         },
         {
           "line": "S3",
           "type": "result",
-          "what": "did my thyroid test come back normal",
+          "what": "is thyroid test normal",
           "quote": "did my thyroid test come back normal?"
         }
       ],
@@ -22,7 +22,7 @@
     }
   },
   "drafts": {
-    "73e247b59b76da39": {
+    "5ed9e8be0a3a7c32": {
       "urgency": {
         "level": "routine",
         "reason": "Patient is asking about lab results, with no urgent symptoms reported (S1, S2, S3).",
@@ -32,15 +32,15 @@
           "S3"
         ]
       },
-      "reply": "Hi James, thank you for reaching out. Your thyroid test (TSH) from December 11 is back and normal at 2.1 mIU/L. Your cholesterol panel was also ordered on December 11 but is still pending. We will message you when those results are available. Dr. Rivera will review everything once the lipid panel returns.",
+      "reply": "Hi James, thank you for reaching out. Your thyroid test from December 11 is back and your TSH level is 2.1 mIU/L, which is within the normal range. Your cholesterol results from the lipid panel are not back yet. We will message you when they are available. If you have any other questions, please let us know.",
       "answers": [
         {
           "ask": "A1",
-          "sentence": "Your cholesterol panel was also ordered on December 11 but is still pending."
+          "sentence": "Your cholesterol results from the lipid panel are not back yet."
         },
         {
           "ask": "A2",
-          "sentence": "Your thyroid test (TSH) from December 11 is back and normal at 2.1 mIU/L."
+          "sentence": "Your thyroid test from December 11 is back and your TSH level is 2.1 mIU/L, which is within the normal range."
         }
       ],
       "cites": [

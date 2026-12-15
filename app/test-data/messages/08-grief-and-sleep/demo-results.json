@@ -4,36 +4,24 @@
       "language": "en",
       "asks": [
         {
-          "line": "S1",
-          "type": "symptom",
-          "what": "help with not being able to sleep after her husband's death",
-          "quote": "I haven't been able to sleep more than 3 or 4 hours a night"
-        },
-        {
-          "line": "S2",
-          "type": "symptom",
-          "what": "feeling sad most of the day",
-          "quote": "I feel sad most of the day"
-        },
-        {
           "line": "S3",
           "type": "symptom",
           "what": "wants to talk to someone about how she is feeling",
-          "quote": "I'm not thinking of hurting myself, but I think I need to talk to someone"
+          "quote": "but I think I need to talk to someone"
         },
         {
           "line": "S4",
           "type": "other",
-          "what": "a counselor recommendation",
+          "what": "recommendation for a counselor",
           "quote": "Is there a counselor you can recommend?"
         }
       ],
       "symptoms": [
         {
           "line": "S1",
-          "name": "insomnia",
+          "name": "trouble sleeping",
           "status": "present",
-          "detail": "no more than 3 or 4 hours a night, since her husband passed away last month",
+          "detail": "haven't been able to sleep more than 3 or 4 hours a night",
           "quote": "I haven't been able to sleep more than 3 or 4 hours a night"
         },
         {
@@ -56,31 +44,25 @@
     }
   },
   "drafts": {
-    "7386363ffaaa501c": {
+    "3506e463a7e737c2": {
       "urgency": {
         "level": "today",
-        "reason": "The patient mentions thoughts of self-harm are absent but a nurse should still call today to check on her, per S3.",
+        "reason": "The patient mentions grief, sadness, and sleep difficulty after her husband's passing; although she denies thoughts of self-harm in S3, this warrants a same-day call to assess her emotional safety.",
         "lines": [
+          "S1",
+          "S2",
           "S3"
         ]
       },
-      "reply": "Hi Angela, we are so sorry for the loss of your husband. Dr. Rivera will review your message about your sleep and how you have been feeling. A nurse will call you today to talk with you. Dr. Rivera can also help you find a counselor, and we will discuss that with you on the call.",
+      "reply": "Hi Angela, we are so sorry for the loss of your husband. Dr. Rivera will review your message, and a nurse will call you today to check in and talk about how you are feeling. We can also help you find a counselor who is a good fit for you. Please know we are here to support you through this difficult time.",
       "answers": [
         {
           "ask": "A1",
-          "sentence": "Dr. Rivera will review your message about your sleep and how you have been feeling."
+          "sentence": "Dr. Rivera will review your message, and a nurse will call you today to check in and talk about how you are feeling."
         },
         {
           "ask": "A2",
-          "sentence": "Dr. Rivera will review your message about your sleep and how you have been feeling."
-        },
-        {
-          "ask": "A3",
-          "sentence": "A nurse will call you today to talk with you."
-        },
-        {
-          "ask": "A4",
-          "sentence": "Dr. Rivera can also help you find a counselor, and we will discuss that with you on the call."
+          "sentence": "We can also help you find a counselor who is a good fit for you."
         }
       ],
       "cites": []

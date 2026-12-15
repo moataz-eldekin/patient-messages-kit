@@ -6,13 +6,13 @@
         {
           "line": "S1",
           "type": "symptom",
-          "what": "report high morning blood sugars for the past two weeks",
+          "what": "reports morning blood sugars running high despite taking metformin",
           "quote": "My morning sugars have been in the 180s for the past two weeks"
         },
         {
           "line": "S2",
           "type": "medication",
-          "what": "double the metformin dose to 1000 mg twice a day",
+          "what": "asks whether to double metformin to 1000 mg twice a day",
           "quote": "Can I just double it to 1000 mg twice a day?"
         }
       ],
@@ -21,7 +21,7 @@
           "line": "S1",
           "name": "high blood sugar",
           "status": "present",
-          "detail": "mornings, in the 180s, for the past two weeks",
+          "detail": "mornings, past two weeks",
           "quote": "My morning sugars have been in the 180s for the past two weeks"
         }
       ],
@@ -50,23 +50,23 @@
     }
   },
   "drafts": {
-    "12e54693d83c7d4b": {
+    "f558ee8cf771998f": {
       "urgency": {
         "level": "today",
-        "reason": "Morning blood sugars in the 180s for two weeks despite daily metformin suggest the diabetes regimen may need adjustment, so a nurse should call today to review.",
+        "reason": "Patient reports morning blood sugars consistently in the 180s for two weeks despite daily metformin, which warrants prompt review to prevent prolonged hyperglycemia (S1).",
         "lines": [
           "S1"
         ]
       },
-      "reply": "Hi Denise, thank you for letting us know about your morning sugars in the 180s for the past two weeks. We understand you would like to increase your metformin dose. Dr. Rivera will review your readings and your current metformin dose to decide what is right for you. A nurse will call you today to talk about your blood sugars and next steps.",
+      "reply": "Hi Denise, thank you for letting us know about your morning sugars running in the 180s. Please do not change your metformin dose on your own. Dr. Rivera will review your readings and decide if any changes are needed. A nurse will call you today to discuss your blood sugars and next steps.",
       "answers": [
         {
           "ask": "A1",
-          "sentence": "Thank you for letting us know about your morning sugars in the 180s for the past two weeks."
+          "sentence": "Thank you for letting us know about your morning sugars running in the 180s."
         },
         {
           "ask": "A2",
-          "sentence": "Dr. Rivera will review your readings and your current metformin dose to decide what is right for you."
+          "sentence": "Please do not change your metformin dose on your own."
         }
       ],
       "cites": [
