@@ -4,7 +4,7 @@
  * Every sentence is sent with its id ([S3]), and every ask, symptom, medicine and home reading comes back with
  * the id it is in and the patient's exact words. Plain code then checks each quote is really in that sentence,
  * maps synonyms ("chest tightness" -> "chest pain") and pulls the numbers out of each reading.
- * The result is cached by a hash of the schema and the text, so reading a message again costs nothing.
+ * The result is cached by a hash of the schema and the text, so reading the same message again sends no new Text to JSON request (a re-run pays only for M1).
  */
 import { createHash } from "node:crypto";
 import { findQuote } from "./quote";
